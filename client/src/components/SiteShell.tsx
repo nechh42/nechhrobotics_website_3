@@ -21,7 +21,7 @@ type PageFrameProps = {
 
 function BrandLockup({ locale }: { locale: "tr" | "en" }) {
   return (
-    <Link href={locale === "en" ? "/en" : "/"} className="brand-lockup" aria-label={locale === "en" ? "Nechh Robotics home" : "Nechh Robotics ana sayfa"}>
+    <Link href={locale === "en" ? "/en" : "/"} className="brand-lockup">
       <img src={assets.mark} alt="" className="brand-mark" width={43} height={43} />
       <span className="brand-wordmark">
         <strong>NECHH</strong>
@@ -78,7 +78,7 @@ export function SiteHeader({ locale = "tr" }: { locale?: "tr" | "en" }) {
           ))}
         </nav>
         <div className="header-actions">
-          <Link href={digerDil} hrefLang={isEnglish ? "tr" : "en"} className="language-switch" aria-label={isEnglish ? "Türkçe siteye geç" : "Switch to English site"}>{isEnglish ? "TR" : "EN"}</Link>
+          <Link href={digerDil} hrefLang={isEnglish ? "tr" : "en"} className="language-switch" aria-label={isEnglish ? "TR: Türkçe siteye geç" : "EN: Switch to English site"}>{isEnglish ? "TR" : "EN"}</Link>
           <button ref={dugme} className="menu-toggle" type="button" aria-controls="mobil-menu" onClick={() => setIsOpen((value) => !value)} aria-label={isOpen ? (isEnglish ? "Close menu" : "Menüyü kapat") : (isEnglish ? "Open menu" : "Menüyü aç")} aria-expanded={isOpen}>
             {isOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
