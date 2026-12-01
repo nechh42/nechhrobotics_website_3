@@ -5,13 +5,14 @@
   "license": "MIT",
   "scripts": {
     "dev": "vite",
-    "build": "npm run build:client && npm run build:ssr && npm run prerender",
+    "build": "npm run build:client && npm run build:ssr && npm run prerender && npm run kontrol",
     "preview": "vite preview",
     "check": "tsc --noEmit",
     "format": "prettier --write .",
     "build:client": "vite build",
     "build:ssr": "vite build --ssr src/entry-server.tsx --outDir ../dist-ssr --emptyOutDir",
-    "prerender": "node scripts/prerender.mjs"
+    "prerender": "node scripts/prerender.mjs",
+    "kontrol": "node scripts/seo-kontrol.mjs && node scripts/rota-kontrol.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

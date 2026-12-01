@@ -1,16 +1,8 @@
 /**
- * ROTA KONTROLU — Vercel'in cozumleme sirasini yerelde taklit eder ve her rotanin
- * hâlâ bir sayfaya duştugunu dogrular.
+ * ROTA KONTROLU — Cloudflare Pages'in cozumleme sirasini yerelde taklit eder ve her rotanin
+ * bir sayfaya dustugunu, olmayan yolun 404 aldigini dogrular.
  *
- * NEDEN: 4 Eki 2026'da soft-404 duzeltmesi icin `vercel.json` icindeki catch-all rewrite
- * (`/(.*) -> /index.html`) kaldirildi; yerine yalnizca DINAMIK rota aileleri yazildi. Boylece
- * olmayan yollar gercek 404 aliyor. Ama bu degisiklik yanlis yapilirsa MEVCUT bir sayfa da
- * 404'e duser — yani SEO'yu duzeltirken siteyi kirabilirdik. Bu script onu olcer.
- *
- * Cozumleme sirasi (Vercel): redirects -> filesystem -> rewrites -> 404.
- *   filesystem : dist/<yol>/index.html ya da dist/<yol>
- *   rewrites   : vercel.json icindeki kaynak kaliplari
- *   404        : dist/404.html (404 statusu)
+ * Cozumleme sirasi (Pages): _redirects -> dosya (<yol>.html, <yol>/index.html, <yol>) -> 404.html
  *
  * Kullanim: node scripts/rota-kontrol.mjs
  * Cikis kodu 1: bir rota 404'e duser ya da olmayan yol 404 ALMAZ.
@@ -21,33 +13,20 @@ import { fileURLToPath } from "node:url";
 
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(KOK, "dist");
-const vercel = JSON.parse(fs.readFileSync(path.join(KOK, "vercel.json"), "utf-8"));
 
-/** Vercel kaynak kalibini (`/blog/:slug*`) duzenli ifadeye cevirir. */
-function kalipRegex(kaynak) {
-  const govde = kaynak
-    .replace(/[.+^${}()|[\]\\]/g, "\\$&")
-    .replace(/\/:([A-Za-z0-9_]+)\*/g, "(?:/(?:.*))?")
-    .replace(/:([A-Za-z0-9_]+)\*/g, "(?:.*)")
-    .replace(/:([A-Za-z0-9_]+)/g, "[^/]+");
-  return new RegExp(`^${govde}/?$`);
-}
-
-const yonlendirmeler = (vercel.redirects || []).map((r) => ({ ...r, re: kalipRegex(r.source) }));
-const yenidenYazmalar = (vercel.rewrites || []).map((r) => ({ ...r, re: kalipRegex(r.source) }));
+const yonlendirmeler = fs.readFileSync(path.join(DIST, "_redirects"), "utf-8").split(/\r?\n/)
+  .map((s) => s.trim()).filter((s) => s && !s.startsWith("#"))
+  .map((s) => {
+    const [kaynak, hedef] = s.split(/\s+/);
+    const govde = kaynak.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
+    return { hedef, re: new RegExp(`^${govde}/?$`) };
+  });
 
 function coz(yol) {
-  for (const y of yonlendirmeler) {
-    if (y.re.test(yol)) return { tur: "redirect", hedef: y.destination };
-  }
-  const dosya = path.join(DIST, yol);
-  if (fs.existsSync(path.join(dosya, "index.html"))) return { tur: "filesystem", hedef: `${yol}/index.html` };
-  if (yol !== "/" && fs.existsSync(dosya) && fs.statSync(dosya).isFile()) return { tur: "filesystem", hedef: yol };
-  if (yol === "/" && fs.existsSync(path.join(DIST, "index.html"))) return { tur: "filesystem", hedef: "/index.html" };
-  for (const r of yenidenYazmalar) {
-    if (r.re.test(yol)) return { tur: "rewrite", hedef: r.destination };
-  }
-  return { tur: "404", hedef: "/404.html" };
+  for (const y of yonlendirmeler) if (y.re.test(yol)) return { tur: "redirect", hedef: y.hedef };
+  const tam = path.join(DIST, yol);
+  const dosya = [`${tam}.html`, path.join(tam, "index.html"), tam].find((d) => fs.existsSync(d) && fs.statSync(d).isFile());
+  return dosya ? { tur: "filesystem", hedef: dosya } : { tur: "404", hedef: "/404.html" };
 }
 
 // Uygulamadaki rotalar: App.tsx'ten okunur (elle liste tutmak eskir).
@@ -109,25 +88,6 @@ for (const yol of olmayanlar) {
   if (var_mi && sonuc.tur === "404") hatalar.push(`sitemap'te olan yol 404 aldi: ${yol}`);
 }
 
-// Dinamik fallback kabugu (spa.html) canonical TASIMAMALI ve noindex TASIMALI: bilinmeyen
-// slug anasayfanin kopyasi gibi gorunmemeli.
-{
-  const kabuk = path.join(DIST, "spa.html");
-  if (!fs.existsSync(kabuk)) {
-    hatalar.push("dist/spa.html yok: dinamik rota fallback'i eksik");
-  } else {
-    const icerik = fs.readFileSync(kabuk, "utf-8");
-    if (icerik.includes('rel="canonical"')) hatalar.push("spa.html canonical tasiyor (anasayfa kopyasi riski)");
-    if (!/name="robots"[^>]*noindex/.test(icerik)) hatalar.push("spa.html robots noindex tasimiyor");
-    if (!icerik.includes('<div id="root"></div>')) hatalar.push("spa.html prerender edilmis icerik tasiyor");
-  }
-  for (const r of yenidenYazmalar) {
-    if (r.destination !== "/spa.html") {
-      hatalar.push(`rewrite hedefi /spa.html degil: ${r.source} -> ${r.destination}`);
-    }
-  }
-}
-
 // 4 Eki 2026: URETILEN SAYFALARDAKI TUM IC BAGLANTILAR cozumlenebilmeli. Modul kartlarina
 // magaza paketi baglantisi eklendi; yanlis bir slug OLU BAGLANTI demek. Bu kontrol yalnizca
 // modulleri degil, sitedeki her ic baglantiyi olcer.
@@ -162,7 +122,7 @@ for (const yol of olmayanlar) {
 // 404.html bulunmali, canonical TASIMAMALI, noindex TASIMALI.
 const dosya404 = path.join(DIST, "404.html");
 if (!fs.existsSync(dosya404)) {
-  hatalar.push("dist/404.html yok: Vercel eslesmeyen yol icin sayfa bulamaz");
+  hatalar.push("dist/404.html yok: Pages eslesmeyen yol icin sayfa bulamaz");
 } else {
   const icerik = fs.readFileSync(dosya404, "utf-8");
   if (icerik.includes('rel="canonical"')) hatalar.push("404.html canonical tasiyor");

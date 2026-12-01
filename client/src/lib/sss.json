@@ -4,11 +4,11 @@
   "sorular": [
    {
     "soru": "Nechh Robotics ne yapıyor?",
-    "cevap": "Regülasyona tabi sektörler için dikey yapay zekâ ürünleri geliştiriyoruz. Bugün sağlık (HeliaLoop), hukuk (JuriLoop), karbon uyumu (Eco-Report) ve salon operasyonu (TONSORA) alanlarında çalışan dört ürünümüz var. Genel amaçlı bir araç yapmıyoruz; her ürün tek bir sektörün kendi iş akışına göre kurgulanıyor."
+    "cevap": "Günlük işi kolaylaştıran uygulamalar ve dijital ürünler geliştiriyoruz: LaPaglia (evcil hayvan), Emotice (cilt bakımı), TONSORA (salon), PALETRA (ekipman kiralama), AYLORA (astroloji), HeliaLoop (sağlık), JuriLoop (hukuk) ve Eco-Report (AB uyumu). Ayrıca uyum hazırlık kitleri ve özel yazılım hizmeti sunuyoruz. Genel amaçlı bir araç yapmıyoruz; her ürün kendi alanının iş akışına göre kurgulanıyor."
    },
    {
     "soru": "Ürünleri satın alabilir miyim, yoksa sadece tanıtım mı?",
-    "cevap": "Satın alınabilir. Mağaza sayfasındaki dijital paketler tek seferlik ücretle alınır ve firmanız adına lisanslanmış olarak e-posta ile teslim edilir. TONSORA ve HeliaLoop mobil uygulamaları mağazalardan indirilir. Eco-Report web üzerinden çalışır."
+    "cevap": "Satın alınabilir. Mağaza sayfasındaki dijital paketler tek seferlik ücretle alınır ve firmanız adına lisanslanmış olarak e-posta ile teslim edilir. Mobil uygulamalar App Store ve Google Play'den indirilir; hangisinin nerede olduğu Uygulamalar sayfasında yazar. Eco-Report web üzerinden çalışır."
    },
    {
     "soru": "Danışmanlık ile şablon paketi arasındaki fark ne?",
@@ -67,7 +67,7 @@
    },
    {
     "soru": "Sizinle nasıl iletişime geçerim?",
-    "cevap": "İletişim sayfasındaki formu kullanabilir ya da doğrudan nechhlab.global@gmail.com adresine yazabilirsiniz. Sağ alttaki sohbet penceresinden de ulaşabilirsiniz."
+    "cevap": "İletişim sayfasındaki formdan mesaj gönderebilir ya da doğrudan nechhlab.global@gmail.com adresine yazabilirsiniz. Sağ alttaki sohbet penceresinden de ulaşabilirsiniz."
    }
   ]
  }

@@ -1,36 +1,97 @@
-/** Evidence Grid: the contact form is a transparent mail-client handoff until direct delivery is enabled. */
+/** İletişim formu: iletisim-api Worker'ına gönderir; e-posta uygulaması yalnız yedek yoldur. */
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { buildContactMailto, buildContactMessage } from "@/lib/contactMailto";
+import { Link } from "wouter";
+import { buildContactMailto } from "@/lib/contactMailto";
 
 type Locale = "tr" | "en";
+/** 1 Ara 2026: sunucu hazır ama AÇILMADI (Resend anahtarı onayı bekliyor; bkz. iletisim-api/README.md).
+ *  false iken form e-posta uygulamasını açar; true olunca doğrudan teslim eder. */
+const SUNUCU_ACIK = false;
+const ADRES = "https://iletisim-api.nechhrobotics.com/mesaj";
+const BOS = { name: "", email: "", company: "", subject: "", message: "" };
+
+const METIN = {
+  tr: {
+    eyebrow: "MESAJINIZ", title: <>Yazın,<br />doğru kişiye ulaşsın.</>, yanit: "Mesajlar genellikle 2 iş günü içinde yanıtlanır.", hassas: "Sağlık verisi, dava dosyası, kimlik numarası, kart bilgisi veya şifre göndermeyin.",
+    name: "Ad soyad", email: "E-posta", company: "Kurum (isteğe bağlı)", subject: "Konu", message: "Mesajınız", submit: "Mesajı gönder", gidiyor: "Gönderiliyor…", mail: "E-posta uygulamamda aç",
+    kvkk: "Gizlilik Politikası'nı (madde 4.a) okudum; mesajımın yanıtlanması için yurt dışındaki sunucularda işleneceğini biliyorum.",
+    ok: "Mesajınız bize ulaştı. Genellikle 2 iş günü içinde yazdığınız e-posta adresine yanıt veririz.",
+    sinir: "Kısa sürede çok sayıda mesaj gönderildi. Biraz sonra tekrar deneyin ya da e-posta ile yazın.",
+    posta: "E-posta uygulamanız mesaj hazırlanmış hâlde açılır; oradan Gönder deyin. Açılmazsa nechhlab.global@gmail.com adresine yazın.",
+    not: "Düğme, mesajı e-posta uygulamanızda hazır açar.",
+    hata: "Mesaj gönderilemedi; yazdıklarınız duruyor. Tekrar deneyin ya da “E-posta uygulamamda aç” ile gönderin.",
+  },
+  en: {
+    eyebrow: "SEND A NOTE", title: <>Write to us,<br />we will pick it up.</>, yanit: "We usually reply within 2 business days.", hassas: "Please do not send health data, case files, ID numbers, card details or passwords.",
+    name: "Name", email: "Email", company: "Organisation (optional)", subject: "Topic", message: "Your message", submit: "Send message", gidiyor: "Sending…", mail: "Open in my email app",
+    kvkk: "I have read the Privacy Policy (section 4.a) and know my message is processed on servers abroad so that it can be answered.",
+    ok: "Your message has reached us. We usually reply within 2 business days to the email address you gave.",
+    sinir: "Too many messages in a short time. Please try again later or write by email.",
+    posta: "Your email app opens with the message ready; press Send there. If it does not open, write to nechhlab.global@gmail.com.",
+    not: "The button opens your email app with the message ready.",
+    hata: "The message could not be sent; your text is still here. Try again or use “Open in my email app”.",
+  },
+};
 
 export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
-  const isEnglish = locale === "en";
-  const [values, setValues] = useState({ name: "", email: "", company: "", subject: "", message: "" });
-  const [notice, setNotice] = useState("");
-  const labels = isEnglish
-    ? { eyebrow: "SEND A NOTE", title: "Frame the question.<br />We will pick up the context.", name: "Name", email: "Business email", company: "Company / organisation", subject: "Topic", message: "Your message", submit: "Open in my email app", copy: "Copy message", note: "This review version opens your email application with the message prefilled; direct delivery will be enabled after Gmail authentication is configured.", fallback: "If an email application does not open, copy the prepared message and send it to nechhlab.global@gmail.com.", success: "Your email application should now open with the message prepared.", copied: "The prepared message has been copied. Paste it into an email to nechhlab.global@gmail.com.", copyError: "Copying was not available in this browser. Please use the direct email address above." }
-    : { eyebrow: "MESAJINIZ", title: "Soruyu çerçeveleyin.<br />Bağlamı birlikte alalım.", name: "Ad soyad", email: "Kurumsal e-posta", company: "Kurum / organizasyon", subject: "Konu", message: "Mesajınız", submit: "E-posta uygulamamda aç", copy: "Mesajı kopyala", note: "Bu inceleme sürümünde form, mesajı hazır hâlde e-posta uygulamanızda açar; doğrudan teslimat Gmail bağlantısı tamamlandığında etkinleşir.", fallback: "E-posta uygulamanız açılmazsa hazırlanan metni kopyalayıp nechhlab.global@gmail.com adresine gönderebilirsiniz.", success: "E-posta uygulamanız mesaj hazırlanmış hâlde açılmalıdır.", copied: "Hazırlanan mesaj kopyalandı. Metni nechhlab.global@gmail.com adresine e-posta olarak gönderebilirsiniz.", copyError: "Bu tarayıcıda kopyalama yapılamadı. Lütfen yukarıdaki doğrudan e-posta adresini kullanın." };
+  const t = METIN[locale];
+  const [values, setValues] = useState(BOS);
+  const [kvkk, setKvkk] = useState(false);
+  const [website, setWebsite] = useState("");
+  const [durum, setDurum] = useState<"bos" | "gidiyor" | "ok" | "sinir" | "hata" | "posta">("bos");
 
-  function update(field: keyof typeof values, value: string) {
-    setValues((current) => ({ ...current, [field]: value }));
-  }
+  const alan = (ad: keyof typeof BOS) => ({
+    name: ad,
+    value: values[ad],
+    onChange: (e: { target: { value: string } }) => setValues((v) => ({ ...v, [ad]: e.target.value })),
+  });
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function gonder(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    window.location.href = buildContactMailto(values, locale);
-    setNotice(labels.success);
-  }
-
-  async function copyMessage() {
+    if (!SUNUCU_ACIK) {
+      window.location.href = buildContactMailto(values, locale);
+      setDurum("posta");
+      return;
+    }
+    setDurum("gidiyor");
     try {
-      await navigator.clipboard.writeText(buildContactMessage(values, locale));
-      setNotice(labels.copied);
+      const r = await fetch(ADRES, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ...values, kvkk, website, locale }),
+        signal: AbortSignal.timeout(20000),
+      });
+      setDurum(r.ok ? "ok" : r.status === 429 ? "sinir" : "hata");
+      if (r.ok) {
+        setValues(BOS);
+        setKvkk(false);
+      }
     } catch {
-      setNotice(labels.copyError);
+      setDurum("hata");
     }
   }
 
-  return <section className="contact-form-section"><div className="form-rail"><span>MAIL / 01</span><i /></div><div className="form-intro"><p className="eyebrow">{labels.eyebrow}</p><h2 dangerouslySetInnerHTML={{ __html: labels.title }} /><p>{labels.note}</p></div><form className="contact-form" onSubmit={handleSubmit}><label><span>{labels.name}</span><input required value={values.name} onChange={(event) => update("name", event.target.value)} /></label><label><span>{labels.email}</span><input type="email" required value={values.email} onChange={(event) => update("email", event.target.value)} /></label><label><span>{labels.company}</span><input value={values.company} onChange={(event) => update("company", event.target.value)} /></label><label><span>{labels.subject}</span><input required value={values.subject} onChange={(event) => update("subject", event.target.value)} /></label><label className="form-message"><span>{labels.message}</span><textarea required value={values.message} onChange={(event) => update("message", event.target.value)} rows={5} /></label><div className="form-actions"><button type="submit" className="button button-primary">{labels.submit} <ArrowUpRight size={17} /></button><button type="button" className="form-copy-button" onClick={copyMessage}>{labels.copy}</button></div><p className="form-fallback">{labels.fallback}</p>{notice ? <p className="form-notice" role="status">{notice}</p> : null}</form></section>;
+  return (
+    <section className="contact-form-section">
+      <div className="form-rail"><span>FORM / 01</span><i /></div>
+      <div className="form-intro"><p className="eyebrow">{t.eyebrow}</p><h2>{t.title}</h2><p>{t.yanit}{SUNUCU_ACIK ? null : ` ${t.not}`}</p><p className="form-uyari">{t.hassas}</p></div>
+      <form className="contact-form" onSubmit={gonder}>
+        <label><span>{t.name}</span><input required maxLength={120} autoComplete="name" {...alan("name")} /></label>
+        <label><span>{t.email}</span><input type="email" required maxLength={200} autoComplete="email" {...alan("email")} /></label>
+        <label><span>{t.company}</span><input maxLength={160} autoComplete="organization" {...alan("company")} /></label>
+        <label><span>{t.subject}</span><input required maxLength={200} {...alan("subject")} /></label>
+        <label className="form-message"><span>{t.message}</span><textarea required minLength={5} maxLength={5000} rows={5} {...alan("message")} /></label>
+        <label className="sr-only" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} /></label>
+        {SUNUCU_ACIK ? (
+          <label className="form-onay"><input type="checkbox" required checked={kvkk} onChange={(e) => setKvkk(e.target.checked)} /><span>{t.kvkk} <Link href="/gizlilik" target="_blank">{locale === "en" ? "Read" : "Oku"}</Link></span></label>
+        ) : null}
+        <div className="form-actions">
+          <button type="submit" className="button button-primary" disabled={durum === "gidiyor"}>{durum === "gidiyor" ? t.gidiyor : SUNUCU_ACIK ? t.submit : t.mail} <ArrowUpRight size={17} /></button>
+          {SUNUCU_ACIK ? <a className="form-copy-button" href={buildContactMailto(values, locale)}>{t.mail}</a> : null}
+        </div>
+        <p className={`form-notice form-${durum}`} role="status">{durum === "bos" || durum === "gidiyor" ? null : t[durum]}</p>
+      </form>
+    </section>
+  );
 }

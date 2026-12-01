@@ -1,5 +1,8 @@
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
 
-createRoot(document.getElementById("root")!).render(<App />);
+const kok = document.getElementById("root")!;
+// Önceden üretilmiş HTML varsa üzerine bağlan; sayfa kodu inene kadar içerik görünür kalır.
+if (kok.hasChildNodes()) hydrateRoot(kok, <App />);
+else createRoot(kok).render(<App />);

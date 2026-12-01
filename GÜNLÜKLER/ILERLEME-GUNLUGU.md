@@ -1838,3 +1838,14 @@ Cloudflare API anahtarı, hesap no ve Zone ID buradan kaldırıldı (11 Kas 2026
 - Taşınanlar: bu günlük → `GÜNLÜKLER/` (+ `EKSIK-HATALAR.md`) · todo, ideas → `GELİŞTİRME/` · content-architecture, content-migration-report → `docs/` · GORSEL-VİDEO + kökteki pptx ve video → `GÖRSELLER/tanitim/` (git dışı). Kökteki video, tanitim'dekiyle birebir aynıydı (SHA256 eşit) → silinmedi, "(kok kopyasi)" adıyla taşındı.
 - README yazıldı (yoktu). Ortak `.gitignore` bloğu. 7 Kas notundaki Cloudflare anahtarının git geçmişine hiç girmediği ölçüldü (`git log -S`), günlük artık commit edilebilir.
 - Kaynak koda dokunulmadı; taşınan dosyalara derleme betiklerinden bağlantı yok (aranarak ölçüldü). Push → Cloudflare Pages yeniden yayın.
+
+## 1 ARALIK 2026 — Derin Site Analiz Raporu uygulandı (Claude; Hasan: "oku ve uygula")
+Kaynak: `PROJE HAVUZU\nechhrobotics.com — Derin Site Analiz Raporu.pdf`
+- **Konum:** ana mesaj uygulamalar; menü Uygulamalar / Uyum Araçları / Hizmetler / Nasıl Çalışıyoruz / Kaynaklar (adresler aynı kaldı). Üç kategori, "hangi ürün bana uygun" (3 soru), güven merkezi (`/guven`), ürün güncellemeleri (`/guncellemeler`), 4 sektör sayfası; hepsi TR+EN. Emotice kataloğa girdi, LaPaglia App Store bağlantısı eklendi (ölçüldü).
+- **Ürün bilgisi tek yer:** `client/src/lib/urunEk.ts`. Mağazada yeni sürüm çıkınca `surum` alanı güncellenir.
+- **SEO:** başlık/açıklama/hreflang tek yer `client/src/lib/seo.ts`; OG + Twitter + JSON-LD prerender'da. Derleme sonunda `scripts/seo-kontrol.mjs` + `rota-kontrol.mjs` koşar, hata varsa yayın durur.
+- **Bulunan ve düzeltilen (raporda yoktu):** sitemap adresleri 308 ile `/adres/`e yönleniyordu (dosyalar artık `<rota>.html`) · `/magaza/cbam-aylik-calisma-alani` (€149) canlıda 404'tü · blog kartları `/kaynaklar/...` adresine gidiyordu (404) · `/products/*` yönlendirmesi yoktu · `/en/gallery` Türkçeydi.
+- **Performans:** video 25,8 → 2,8 MB (telefon 2,1), yalnız oynatınca iner; asıl dosya `GÖRSELLER/tanitim`de. Ana JS 680 → 350 KB, CSS 164 → 91 KB; kullanılmayan `components/ui` silindi. Tawk ilk etkileşimden sonra, AdSense yalnız blog yazılarında.
+- **YouTube** (kanal 404) siteden ve sameAs'tan kaldırıldı.
+- **İletişim formu sunucusu HAZIR, KAPALI:** `iletisim-api/` (README'de açma adımları). Resend anahtarının kullanımı Hasan onayı bekliyor; D1 `iletisim-api` boş olarak açıldı. Form şimdilik e-posta uygulamasını açar.
+- Ölçüm (yerel Pages taklidi): 150/150 adres yönlendirmesiz 200, seo-kontrol 0 hata, 21 sayfa × 3 genişlikte taşma/konsol hatası yok.

@@ -153,3 +153,4 @@ Thumbs.db
 *.iml
 *.log
 .playwright-mcp/
+.wrangler/

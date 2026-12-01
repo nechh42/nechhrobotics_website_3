@@ -315,7 +315,7 @@
       },
       {
         "tip": "p",
-        "metin": "Web sitemiz temel işlevsellik çerezleri, performans analizi (Google Analytics) ve oturum yönetimi çerezleri kullanır. Davranışsal reklam izleme çerezleri kullanılmamaktadır."
+        "metin": "Web sitemizde analiz aracı (Google Analytics) kullanılmaz. Sohbet balonu (Tawk.to) siz sayfayla etkileşime geçince yüklenir ve kendi çerezlerini kullanabilir. Blog yazısı sayfalarında Google AdSense yüklenebilir; Google bu sayfalarda reklam çerezleri kullanabilir. Çerezleri tarayıcınızın ayarlarından engelleyebilirsiniz. Mobil uygulamalarımızda reklam çerezi bulunmaz."
       },
       {
         "tip": "h2",

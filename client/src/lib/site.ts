@@ -1,5 +1,5 @@
 export type Product = {
-  slug: "helialoop" | "juriloop" | "eco-report" | "tonsora" | "paletra" | "aylora" | "lapaglia";
+  slug: "helialoop" | "juriloop" | "eco-report" | "tonsora" | "paletra" | "aylora" | "lapaglia" | "emotice";
   name: string;
   /** 13 Eki 2026: sayfa <title> metni. Ürün adı tek başına aranan kelimeyi taşımıyorsa doldurulur
    *  (Eco-Report başlığında ne CBAM ne SKDM vardı). Boşsa `name` kullanılır. */
@@ -9,7 +9,7 @@ export type Product = {
   summary: string;
   longDescription: string;
   useCase: string;
-  tone: "health" | "legal" | "compliance" | "operations" | "cosmic";
+  tone: "health" | "legal" | "compliance" | "operations" | "cosmic" | "beauty";
   externalUrl: string;
   externalLabel: string;
   /** Mağaza bağlantıları. 31 Ağu 2026 — HER BİRİ TEK TEK ÖLÇÜLDÜ.
@@ -34,12 +34,11 @@ export type Product = {
 
 export const assets = {
   hero: "/medya/hero.webp",
-  systems: "/medya/cozumler.webp",
   aiFabric: "/medya/ai-fabric.webp",
-  mark: "/medya/nechh-amblem.png",
+  mark: "/medya/nechh-amblem-96.webp",
 };
 
-export const products: Product[] = [
+const trUrunler: Product[] = [
   {
     slug: "helialoop",
     name: "HeliaLoop",
@@ -85,7 +84,7 @@ export const products: Product[] = [
   {
     slug: "eco-report",
     name: "Nechh Eco-Report",
-    seoTitle: "Nechh Eco-Report: CBAM (SKDM) Gömülü Emisyon Hesaplama ve AB Uyum Asistanı",
+    seoTitle: "Eco-Report: CBAM (SKDM) ve AB Uyum Dosyası Asistanı",
     eyebrow: "03 / CBAM · SKDM",
     category: "Karbon uyum asistanı",
     summary:
@@ -189,8 +188,7 @@ export const products: Product[] = [
     ],
   },
   {
-    // 11 Kas 2026 — Play CANLI (5 Kas'tan beri, olculdu). App Store 1.0.0 incelemede ->
-    // appStore BOS; onay gelince https://apps.apple.com/app/id<...> eklenecek (C:\LaPaglia\ONAY-SONRASI-YAPILACAKLAR.md A-4).
+    // 1 Ara 2026: Play 200, App Store 1.1.3 (itunes lookup) — iki mağaza da yayında, ölçüldü.
     // Metin kaynagi: C:\LaPaglia\store\MAGAZA-METINLERI.md (uygulamada olmayan sey yazilmaz).
     slug: "lapaglia",
     name: "LaPaglia",
@@ -206,6 +204,7 @@ export const products: Product[] = [
     externalLabel: "LaPaglia'yı indir",
     stores: {
       play: "https://play.google.com/store/apps/details?id=com.nechhrobotics.lapaglia",
+      appStore: "https://apps.apple.com/app/id6830633195",
     },
     principles: [
       { label: "Kayıtlar senin", detail: "Abonelik bitse bile kayıtlar silinmez, kilitlenmez; görmek, düzeltmek ve dışa aktarmak her zaman ücretsiz." },
@@ -213,7 +212,43 @@ export const products: Product[] = [
       { label: "Güvenli konum", detail: "İlan ev adresini değil yaklaşık bölgeyi gösterir; telefon numarası görünmez, her ilanda Şikâyet et ve Engelle." },
     ],
   },
+  {
+    // 1 Ara 2026 — iki mağazada 1.3.0 yayında (ölçüldü). Metin kaynağı: emotice/docs/MAGAZA-METINLERI.json.
+    slug: "emotice",
+    name: "Emotice",
+    eyebrow: "08 / Güzellik",
+    category: "Cilt bakımı ve içerik tarama",
+    summary:
+      "Aldığınız ürünün içeriğini dolabınızdaki ürünlerle birlikte okuyan, cildinizi bölge bölge anlatan ve 30 günlük bakım planı çıkaran uygulama.",
+    longDescription:
+      "Emotice, ürünün barkodundan ya da içerik listesinden retinol, AHA/BHA ve parfüm gibi içerikleri sade bir dille anlatır; dolabınızdaki ürünlerle birlikte kullanırken dikkat gereken noktaları gösterir. Ürüne puan vermez, marka önermez, ürün satmaz. Fotoğraf analizinde cildinize puan vermez; parlama, belirgin gözenek, kızarıklık ve kuru görünüm gibi gözle görülen özellikleri bölge bölge anlatır. Cevaplarınıza göre 30 günlük bir plan çıkarır. Ürün tarama ücretsiz ve sınırsızdır. Hesap gerekmez; kayıtlar telefonda durur, fotoğraf yalnızca analiz istediğinizde ve izin verdiğinizde gönderilir. Türkçe, İngilizce ve Arapça kullanılır. Teşhis koymaz, tedavi önermez. Emotice™, Nechh Robotics'in ticari markasıdır.",
+    useCase: "İçerik tarama ve günlük cilt bakımı",
+    tone: "beauty",
+    externalUrl: "https://play.google.com/store/apps/details?id=com.nechhrobotics.emotice",
+    externalLabel: "Emotice'i indir",
+    stores: {
+      play: "https://play.google.com/store/apps/details?id=com.nechhrobotics.emotice",
+      appStore: "https://apps.apple.com/app/id6826675171",
+    },
+    principles: [
+      { label: "Dolabınızla birlikte", detail: "Yeni ürünü tek başına değil, elinizdeki ürünlerle birlikte okur; dikkat gereken içerikleri gösterir." },
+      { label: "Skor yok, abartı yok", detail: "Cilde puan verilmez, “cilt yaşı” uydurulmaz; yalnızca gözle görülen özellikler anlatılır." },
+      { label: "Hesap yok", detail: "Profil, kayıt ve fotoğraflar telefonda durur; reklam ve takip aracı bulunmaz." },
+    ],
+  },
 ];
+
+/** Katalog sırası (1 Ara 2026): önce iki mağazada birden yayında olan uygulamalar. Numara buradan üretilir. */
+const URUN_SIRASI: Product["slug"][] = ["lapaglia", "emotice", "tonsora", "paletra", "aylora", "helialoop", "juriloop", "eco-report"];
+
+function sirala(liste: Product[]): Product[] {
+  return URUN_SIRASI.map((slug, i) => {
+    const urun = liste.find((u) => u.slug === slug)!;
+    return { ...urun, eyebrow: urun.eyebrow.replace(/^\d+/, String(i + 1).padStart(2, "0")) };
+  });
+}
+
+export const products = sirala(trUrunler);
 
 export function getProduct(slug?: string) {
   const aliases: Record<string, Product["slug"]> = {
@@ -225,33 +260,32 @@ export function getProduct(slug?: string) {
     paletra: "paletra",
     aylora: "aylora",
     lapaglia: "lapaglia",
+    emotice: "emotice",
   };
   return products.find((product) => product.slug === aliases[slug ?? ""]);
 }
 
 export const navItems = [
-  { label: "Çözümler", href: "/cozumler" },
+  { label: "Uygulamalar", href: "/cozumler" },
+  { label: "Uyum Araçları", href: "/magaza" },
   { label: "Hizmetler", href: "/hizmetler" },
-  { label: "Mağaza", href: "/magaza" },
-  { label: "AI-Fabric", href: "/ai-fabric" },
-  { label: "Blog Yazıları", href: "/blog" },
-  { label: "Galeri", href: "/galeri" },
+  { label: "Nasıl Çalışıyoruz", href: "/ai-fabric" },
+  { label: "Kaynaklar", href: "/blog" },
   { label: "Hakkımızda", href: "/hakkimizda" },
   { label: "İletişim", href: "/iletisim" },
 ];
 
 export const englishNavItems = [
-  { label: "Solutions", href: "/en/solutions" },
+  { label: "Apps", href: "/en/solutions" },
+  { label: "Compliance Tools", href: "/en/store" },
   { label: "Services", href: "/en/services" },
-  { label: "Store", href: "/en/store" },
-  { label: "AI-Fabric", href: "/en/ai-fabric" },
-  { label: "Blog", href: "/en/blog" },
-  { label: "Gallery", href: "/en/gallery" },
+  { label: "How We Work", href: "/en/ai-fabric" },
+  { label: "Resources", href: "/en/blog" },
   { label: "About", href: "/en/about" },
   { label: "Contact", href: "/en/contact" },
 ];
 
-export const englishProducts: Product[] = [
+const enUrunler: Product[] = [
   {
     slug: "helialoop",
     name: "HeliaLoop",
@@ -263,6 +297,7 @@ export const englishProducts: Product[] = [
     tone: "health",
     externalUrl: "https://play.google.com/store/apps/details?id=com.helialoop.app", // 11 Kas 2026: helialoop.com Vercel durdurdu
     externalLabel: "HeliaLoop on Google Play",
+    stores: { play: "https://play.google.com/store/apps/details?id=com.helialoop.app" },
     principles: [
       { label: "Coordination", detail: "An approach to gathering referral steps within one working flow." },
       { label: "Visibility", detail: "A focus on making the next step and responsibility context clearer." },
@@ -280,6 +315,7 @@ export const englishProducts: Product[] = [
     tone: "legal",
     externalUrl: "https://play.google.com/store/apps/details?id=com.nechh.juriloop", // 11 Kas 2026: juriloop.com Vercel durdurdu
     externalLabel: "JuriLoop on Google Play",
+    stores: { play: "https://play.google.com/store/apps/details?id=com.nechh.juriloop" },
     principles: [
       { label: "Context", detail: "An approach to preserving why a task exists and how responsibility relates to it." },
       { label: "Collaboration", detail: "A clearer working flow for professional referrals among peers." },
@@ -324,6 +360,10 @@ export const englishProducts: Product[] = [
     tone: "operations",
     externalUrl: "https://apps.apple.com/tr/app/tonsora/id6796261153",
     externalLabel: "Download TONSORA",
+    stores: {
+      play: "https://play.google.com/store/apps/details?id=com.nechhrobotics.tonsora",
+      appStore: "https://apps.apple.com/tr/app/tonsora/id6796261153",
+    },
     principles: [
       { label: "Rhythm", detail: "A clear view of the appointment flow across a working day." },
       { label: "Operations", detail: "Customer, service and team information in one operating context." },
@@ -391,6 +431,7 @@ export const englishProducts: Product[] = [
     externalLabel: "Download LaPaglia",
     stores: {
       play: "https://play.google.com/store/apps/details?id=com.nechhrobotics.lapaglia",
+      appStore: "https://apps.apple.com/app/id6830633195",
     },
     principles: [
       { label: "Your records", detail: "Never deleted or locked when a subscription ends; viewing, editing and exporting are always free." },
@@ -398,7 +439,32 @@ export const englishProducts: Product[] = [
       { label: "Safe location", detail: "Listings show an approximate area, not a home address; phone numbers stay hidden, with Report and Block on every listing." },
     ],
   },
+  {
+    slug: "emotice",
+    name: "Emotice",
+    eyebrow: "08 / Beauty",
+    category: "Skincare and ingredient scanning",
+    summary:
+      "An app that checks new products against the ones on your shelf, describes your skin area by area and builds a 30-day skincare routine.",
+    longDescription:
+      "Emotice reads a product's barcode or ingredient list, explains actives such as retinol, AHA/BHA and fragrance in plain words, and shows which ones need care with the products you already own. It does not score products, recommend brands or sell anything. The photo analysis does not rate your skin; it describes visible features such as shine, visible pores, redness and dryness, area by area. Your answers produce a 30-day plan. Product scans are free and unlimited. No account is needed; records stay on the phone and a photo is sent only when you ask for an analysis and give permission. Available in Turkish, English and Arabic. It does not diagnose or suggest treatment. Emotice™ is a trademark of Nechh Robotics.",
+    useCase: "Ingredient scanning and daily skincare",
+    tone: "beauty",
+    externalUrl: "https://play.google.com/store/apps/details?id=com.nechhrobotics.emotice",
+    externalLabel: "Download Emotice",
+    stores: {
+      play: "https://play.google.com/store/apps/details?id=com.nechhrobotics.emotice",
+      appStore: "https://apps.apple.com/app/id6826675171",
+    },
+    principles: [
+      { label: "With your shelf", detail: "A new product is read together with the ones you own, not in isolation." },
+      { label: "No scores, no hype", detail: "Skin is not rated and no “skin age” is invented; only visible features are described." },
+      { label: "No account", detail: "Profile, entries and photos stay on the phone; no ads and no tracking tools." },
+    ],
+  },
 ];
+
+export const englishProducts = sirala(enUrunler);
 
 export function getEnglishProduct(slug?: string) {
   const aliases: Record<string, Product["slug"]> = {
@@ -410,6 +476,7 @@ export function getEnglishProduct(slug?: string) {
     paletra: "paletra",
     aylora: "aylora", // 11 Kas 2026: eksikti -> /en/solutions/aylora 404 veriyordu
     lapaglia: "lapaglia",
+    emotice: "emotice",
   };
   return englishProducts.find((product) => product.slug === aliases[slug ?? ""]);
 }
@@ -419,20 +486,27 @@ export type Service = {
   eyebrow: string;
   title: string;
   summary: string;
+  /** Başlamak için müşteriden gereken. */
+  girdi: string;
+  /** Teslim edilen. */
+  cikti: string;
+  sure: string;
   note: string;
-  href: string;
 };
 
+/** Sonuç odaklı hizmet paketleri (1 Ara 2026). Fiyatı ve süresi belli yazılım işleri `yazilimIsleri`ndedir. */
 export const services: Service[] = [
-  { index: "01", eyebrow: "CBAM / VERİ HAZIRLIĞI", title: "CBAM veri ve dosya hazırlığı", summary: "AB'deki alıcınıza vereceğiniz emisyon verisi için kapsam değerlendirmesi, veri toplama ve dosya hazırlığı.", note: "Hizmet; hukuki danışmanlık, akredite doğrulama veya resmî beyanın yerine geçmez.", href: "/iletisim" },
-  { index: "02", eyebrow: "UYUM / SÜREÇ TASARIMI", title: "Uyum çalışma alanı", summary: "CBAM, KVKK, GDPR, İSG ve benzeri süreçlerde veri, doküman ve kontrol akışını netleştirmeye yönelik başlangıç çalışması.", note: "Kapsam baştan yazılı olarak netleştirilir; sürpriz kalem çıkmaz.", href: "/iletisim" },
-  { index: "03", eyebrow: "KAYNAK / DİJİTAL PAKET", title: "Kendi ekibinizle başlamak", summary: "Kurum içi hazırlık için rehber, kontrol listesi ve düzenlenebilir çalışma şablonlarından oluşan kaynak yaklaşımı.", note: "Çevrimiçi ödeme şu an etkin değildir; teslimat ve lisanslama e-posta üzerinden netleştirilir.", href: "/iletisim" },
+  { index: "01", eyebrow: "UYUM / VERİ HAZIRLIĞI", title: "Uyum dosyası ve veri hazırlığı", summary: "AB'deki alıcınıza vereceğiniz emisyon verisi ve uyum dosyası için kapsam değerlendirmesi, veri toplama ve dosya hazırlığı.", girdi: "Ürün listesi, tesis verisi, alıcının talebi", cikti: "Kaynakları yazılı, düzenli veri dosyası", sure: "Kapsam görüşmesinde belirlenir", note: "Hukuki danışmanlık, akredite doğrulama veya resmî beyanın yerine geçmez." },
+  { index: "02", eyebrow: "OTOMASYON / İŞ AKIŞI", title: "Kurumsal iş akışı otomasyonu", summary: "Tablo, e-posta ve mesajla yürüyen tekrar eden işin tek akışta toplanması.", girdi: "Bugünkü akışın anlatımı ve örnek belgeler", cikti: "Çalışan akış, kullanım notu ve yönetim ekranı", sure: "Kapsam görüşmesinde belirlenir", note: "Kapsam baştan yazılı olarak netleştirilir; sürpriz kalem çıkmaz." },
+  { index: "03", eyebrow: "YAPAY ZEKÂ / ENTEGRASYON", title: "Yapay zekâ entegrasyonu", summary: "Var olan uygulamanıza metin, görsel veya belge işleyen yapay zekâ özelliğinin izin ve sınırlarıyla eklenmesi.", girdi: "Uygulama erişimi, kullanım örnekleri, veri kuralları", cikti: "Çalışan özellik, kullanım sınırı ve gizlilik metni taslağı", sure: "Kapsam görüşmesinde belirlenir", note: "Yapay zekâ servisinin kullanım ücreti müşteriye aittir." },
+  { index: "04", eyebrow: "ÜRÜN / PROTOTİP", title: "Fikirden çalışan prototipe", summary: "Ürün fikrinin en küçük çalışan hâline getirilmesi; gerçek kullanıcıyla denenebilir sürüm.", girdi: "Fikrin anlatımı, hedef kullanıcı, varsa örnekler", cikti: "Telefonda veya tarayıcıda açılan prototip", sure: "Kapsam görüşmesinde belirlenir", note: "Prototip mağaza yayını değildir; yayın ayrı kalemdir." },
 ];
 
 export const englishServices: Service[] = [
-  { index: "01", eyebrow: "CBAM / DATA PREPARATION", title: "CBAM data and file preparation", summary: "Scoping, data collection and file preparation for the emissions data your EU buyer requests.", note: "This service does not replace legal advice, accredited verification or an official declaration.", href: "/en/contact" },
-  { index: "02", eyebrow: "COMPLIANCE / PROCESS DESIGN", title: "Compliance working context", summary: "An initial working approach for structuring data, documents and controls across CBAM, data protection and similar processes.", note: "Scope is clarified in writing after an initial needs conversation.", href: "/en/contact" },
-  { index: "03", eyebrow: "RESOURCES / DIGITAL PACKS", title: "Start with your own team", summary: "A resource approach with guides, checklists and editable work templates for internal preparation.", note: "Online payment is not currently active; delivery and licensing are clarified by email.", href: "/en/contact" },
+  { index: "01", eyebrow: "COMPLIANCE / DATA", title: "Compliance file and data preparation", summary: "Scoping, data collection and file preparation for the emissions data your EU buyer requests.", girdi: "Product list, facility data, the buyer's request", cikti: "A tidy data file with its sources written down", sure: "Set in the scoping call", note: "This service does not replace legal advice, accredited verification or an official declaration." },
+  { index: "02", eyebrow: "AUTOMATION / WORKFLOW", title: "Workflow automation", summary: "Bringing a repetitive job that runs on spreadsheets, email and chat into one flow.", girdi: "A description of today's flow and sample documents", cikti: "A working flow, a usage note and an admin screen", sure: "Set in the scoping call", note: "Scope is written down first; no surprise items." },
+  { index: "03", eyebrow: "AI / INTEGRATION", title: "AI integration", summary: "Adding an AI feature for text, images or documents to your existing app, with permissions and limits.", girdi: "App access, usage examples, data rules", cikti: "A working feature, usage limits and a draft privacy text", sure: "Set in the scoping call", note: "Usage fees of the AI service are paid by the client." },
+  { index: "04", eyebrow: "PRODUCT / PROTOTYPE", title: "From idea to working prototype", summary: "Turning a product idea into its smallest working form that real users can try.", girdi: "The idea, the target user, examples if any", cikti: "A prototype that opens on a phone or in a browser", sure: "Set in the scoping call", note: "A prototype is not a store release; release is a separate item." },
 ];
 
 export type YazilimIsi = {
@@ -1132,6 +1206,18 @@ export const paketler: Paket[] = [
   },
 ];
 
+/** Mağaza filtreleri (1 Ara 2026). Gruba yazılmayan paket derleme kontrolünü (seo-kontrol) durdurur. */
+export const magazaGruplari = [
+  { id: "ab", ad: "AB uyum kitleri", en: "EU compliance kits", slugs: ["cbam-girisimci-kiti", "dora-tedarikci-hazirlik-kiti", "cra-uretici-hazirlik-kiti", "nis2-kurulus-hazirlik-kiti", "ai-act-sistem-hazirlik-kiti", "csrd-kapsam-ve-deger-zinciri-kiti", "eudr-operator-hazirlik-kiti", "dpp-hazirlik-kiti", "gdpr-baslangic-paketi"] },
+  { id: "tr", ad: "Türkiye mevzuatı", en: "Turkish regulation", slugs: ["kvkk-sablon-paketi", "isg-sablon-paketi", "efatura-gecis-paketi"] },
+  { id: "yazilim", ad: "Yazılım çalışma alanı", en: "Software workspace", slugs: ["cbam-aylik-calisma-alani"] },
+  { id: "hizmet", ad: "Profesyonel hizmet", en: "Professional service", slugs: ["cbam-basvuru-danismanligi"] },
+  { id: "karma", ad: "Karma paket", en: "Mixed package", slugs: ["cbam-profesyonel-paket"] },
+  { id: "verimlilik", ad: "Verimlilik", en: "Productivity", slugs: ["yz-is-promptu-paketi"] },
+];
+
+export const magazaGrubu = (slug: string) => magazaGruplari.find((g) => g.slugs.includes(slug));
+
 export type Hizmet = {
   slug: string;
   aile: string;
@@ -1216,22 +1302,19 @@ export const yolHaritasi: YolHaritasiKalemi[] = [
 ];
 
 export const kurumsalVideo = {
-  dosya: "/medya/video/nechhrobotics-tanitim.mp4",
+  dosya: "/medya/video/nechhrobotics-tanitim-720.mp4",
+  mobil: "/medya/video/nechhrobotics-tanitim-480.mp4",
   kapak: "/medya/video-kapak.jpg",
 };
 
 // 11 Kas 2026 (Hasan): galeride yalnız kurumsal tanıtım videosu + her uygulamanın logosu kalır.
 // Diğer videolar ve görseller silindi (Vercel 100 GB kotasını bu dosyalar doldurmuştu).
-export const galeriVideolar = [
-  { dosya: "/medya/video/nechhrobotics-tanitim.mp4", kapak: "/medya/video-kapak.jpg", baslik: "Nechh Robotics tanıtımı", urun: "Kurumsal" },
-];
-
 export const galeriLogolar = [
-  { dosya: "/medya/logolar/tonsora.png", baslik: "TONSORA · salon randevu yönetimi" },
-  { dosya: "/medya/logolar/aylora.png", baslik: "AYLORA · astroloji ve fal rehberi" },
-  { dosya: "/medya/logolar/paletra.png", baslik: "PALETRA · ekipman kiralama" },
-  { dosya: "/medya/logolar/emotice.png", baslik: "Emotice · cilt analizi ve bakım" },
-  { dosya: "/medya/logolar/lapaglia.png", baslik: "LaPaglia · evcil hayvan karnesi" },
-  { dosya: "/medya/logolar/helialoop.png", baslik: "HeliaLoop · hekimler arası ağ" },
-  { dosya: "/medya/logolar/juriloop.png", baslik: "JuriLoop · hukukçular arası ağ" },
+  { dosya: "/medya/logolar/tonsora-192.webp", baslik: "TONSORA · salon randevu yönetimi" },
+  { dosya: "/medya/logolar/aylora-192.webp", baslik: "AYLORA · astroloji ve fal rehberi" },
+  { dosya: "/medya/logolar/paletra-192.webp", baslik: "PALETRA · ekipman kiralama" },
+  { dosya: "/medya/logolar/emotice-192.webp", baslik: "Emotice · cilt analizi ve bakım" },
+  { dosya: "/medya/logolar/lapaglia-192.webp", baslik: "LaPaglia · evcil hayvan karnesi" },
+  { dosya: "/medya/logolar/helialoop-192.webp", baslik: "HeliaLoop · hekimler arası ağ" },
+  { dosya: "/medya/logolar/juriloop-192.webp", baslik: "JuriLoop · hukukçular arası ağ" },
 ];

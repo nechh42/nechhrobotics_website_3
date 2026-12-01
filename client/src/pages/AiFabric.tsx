@@ -6,9 +6,9 @@ import { assets } from "@/lib/site";
 
 export default function AiFabric() {
   return (
-    <PageFrame title="AI-Fabric" description="Nechh Robotics'in sistematik ürün geliştirme yaklaşımı.">
+    <PageFrame title="Nasıl Çalışıyoruz" description="Nechh Robotics'in sistematik ürün geliştirme yaklaşımı.">
       <section className="fabric-page-hero">
-        <div className="fabric-page-copy"><p className="eyebrow">AI-FABRIC / 05</p><h1>Bir fikirden ürüne<br /><em>daha disiplinli</em> bir yol.</h1><p>AI-Fabric, Nechh Robotics'in yeni ürün fikirlerini değerlendirme, belgeleme ve geliştirme biçimini ortak bir üretim mantığında buluşturan şirket içi yaklaşımdır.</p></div>
+        <div className="fabric-page-copy"><p className="eyebrow">NASIL ÇALIŞIYORUZ / AI-FABRIC</p><h1>Bir fikirden ürüne<br /><em>daha disiplinli</em> bir yol.</h1><p>AI-Fabric, Nechh Robotics'in yeni ürün fikirlerini değerlendirme, belgeleme ve geliştirme biçimini ortak bir üretim mantığında buluşturan şirket içi yaklaşımdır. Dikey yapay zekâ burada yöntemimizdir: her ürün, tek bir alanın kendi iş akışına göre kurulur.</p></div>
         <div className="fabric-page-image"><img src={assets.aiFabric} alt="AI-Fabric yaklaşımını temsil eden soyut modüler üretim sistemi" /><span>BUILD SYSTEM / NOT A BLACK BOX</span></div>
       </section>
 

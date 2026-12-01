@@ -1,0 +1,10 @@
+{
+  "name": "iletisim-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "observability": { "enabled": true },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "iletisim-api.nechhrobotics.com", "custom_domain": true }],
+  "d1_databases": [{ "binding": "DB", "database_name": "iletisim-api", "database_id": "b907ac28-a4e4-4078-a672-872b83c8cea5" }]
+}

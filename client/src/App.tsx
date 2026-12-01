@@ -1,32 +1,50 @@
 /** Evidence Grid: routes preserve a simple, explicit public-site information architecture with legacy entry paths retained. */
-import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { lazy, Suspense, type ComponentType } from "react";
 import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
-import { ThemeProvider } from "./contexts/ThemeContext";
-import Home from "./pages/Home";
-import Solutions from "./pages/Solutions";
-import ProductDetail from "./pages/ProductDetail";
-import AiFabric from "./pages/AiFabric";
-import About from "./pages/About";
-import Resources from "./pages/Resources";
-import Contact from "./pages/Contact";
+import Home, { EnglishHome } from "./pages/Home";
 import NotFound from "./pages/NotFound";
-import Services, { EnglishServices } from "./pages/Services";
-import Store, { EnglishStore } from "./pages/Store";
-import PaketDetay from "./pages/PaketDetay";
-import Galeri from "./pages/Galeri";
-import SSS from "./pages/SSS";
-import Basin from "./pages/Basin";
-import HukukiSayfa from "./pages/HukukiSayfa";
-import { TurkishArchive, EnglishArchive } from "./pages/BlogArchive";
-import LegacyArticlePage, { EnglishLegacyArticlePage } from "./pages/LegacyArticlePage";
-import { EnglishAbout, EnglishAiFabric, EnglishContact, EnglishHome, EnglishProductDetail, EnglishSolutions } from "./pages/EnglishPages";
+
+/** Sayfalar ayrı dosyaya bölünür (1 Ara 2026); prerender lazy sayfaları bekler (entry-server). */
+function sayfa<M>(yukle: () => Promise<M>, ad: keyof M) {
+  return lazy(() => yukle().then((m) => ({ default: m[ad] as ComponentType<any> })));
+}
+const Solutions = sayfa(() => import("./pages/Solutions"), "default");
+const EnglishSolutions = sayfa(() => import("./pages/Solutions"), "EnglishSolutions");
+const ProductDetail = sayfa(() => import("./pages/ProductDetail"), "default");
+const EnglishProductDetail = sayfa(() => import("./pages/ProductDetail"), "EnglishProductDetail");
+const AiFabric = sayfa(() => import("./pages/AiFabric"), "default");
+const About = sayfa(() => import("./pages/About"), "default");
+const Contact = sayfa(() => import("./pages/Contact"), "default");
+const Services = sayfa(() => import("./pages/Services"), "default");
+const EnglishServices = sayfa(() => import("./pages/Services"), "EnglishServices");
+const Store = sayfa(() => import("./pages/Store"), "default");
+const EnglishStore = sayfa(() => import("./pages/Store"), "EnglishStore");
+const PaketDetay = sayfa(() => import("./pages/PaketDetay"), "default");
+const Galeri = sayfa(() => import("./pages/Galeri"), "default");
+const EnglishGallery = sayfa(() => import("./pages/Galeri"), "EnglishGallery");
+const SSS = sayfa(() => import("./pages/SSS"), "default");
+const Basin = sayfa(() => import("./pages/Basin"), "default");
+const HukukiSayfa = sayfa(() => import("./pages/HukukiSayfa"), "default");
+const Guven = sayfa(() => import("./pages/Guven"), "default");
+const EnglishTrust = sayfa(() => import("./pages/Guven"), "EnglishTrust");
+const Guncellemeler = sayfa(() => import("./pages/Guncellemeler"), "default");
+const EnglishUpdates = sayfa(() => import("./pages/Guncellemeler"), "EnglishUpdates");
+const Sektor = sayfa(() => import("./pages/Sektor"), "default");
+const EnglishSector = sayfa(() => import("./pages/Sektor"), "EnglishSector");
+const TurkishArchive = sayfa(() => import("./pages/BlogArchive"), "TurkishArchive");
+const EnglishArchive = sayfa(() => import("./pages/BlogArchive"), "EnglishArchive");
+const LegacyArticlePage = sayfa(() => import("./pages/LegacyArticlePage"), "default");
+const EnglishLegacyArticlePage = sayfa(() => import("./pages/LegacyArticlePage"), "EnglishLegacyArticlePage");
+const EnglishAiFabric = sayfa(() => import("./pages/EnglishPages"), "EnglishAiFabric");
+const EnglishAbout = sayfa(() => import("./pages/EnglishPages"), "EnglishAbout");
+const EnglishContact = sayfa(() => import("./pages/EnglishPages"), "EnglishContact");
+
 function Router() {
   const [location] = useLocation();
   // make sure to consider if you need authentication for certain routes
   return (
-    <div key={location} className="route-transition"><Switch>
+    <div key={location} className="route-transition"><Suspense fallback={<div className="sayfa-bekle" />}><Switch>
       <Route path="/" component={Home} />
       <Route path="/cozumler" component={Solutions} />
       <Route path="/cozumler/:slug" component={ProductDetail} />
@@ -50,13 +68,18 @@ function Router() {
       <Route path="/sorumluluk" component={HukukiSayfa} />
       <Route path="/hesap-sil" component={HukukiSayfa} />
       <Route path="/kullanim-kosullari" component={HukukiSayfa} />
-      <Route path="/en/gallery" component={Galeri} />
+      <Route path="/en/gallery" component={EnglishGallery} />
+      <Route path="/guven" component={Guven} />
+      <Route path="/en/trust" component={EnglishTrust} />
+      <Route path="/guncellemeler" component={Guncellemeler} />
+      <Route path="/en/updates" component={EnglishUpdates} />
+      <Route path="/sektor/:slug" component={Sektor} />
+      <Route path="/en/sector/:slug" component={EnglishSector} />
       <Route path="/magaza/:slug" component={PaketDetay} />
       <Route path="/magaza" component={Store} />
       <Route path="/products/magaza" component={Store} />
       <Route path="/iletisim" component={Contact} />
       <Route path="/contact" component={Contact} />
-      <Route path="/en/" component={EnglishHome} />
       <Route path="/en" component={EnglishHome} />
       <Route path="/en/solutions" component={EnglishSolutions} />
       <Route path="/en/solutions/:slug" component={EnglishProductDetail} />
@@ -76,10 +99,10 @@ function Router() {
       <Route path="/en/contact" component={EnglishContact} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
-    </Switch></div>
+    </Switch></Suspense></div>
   );
 }
 
 export default function App() {
-  return <ErrorBoundary><ThemeProvider defaultTheme="light"><TooltipProvider><Toaster /><Router /></TooltipProvider></ThemeProvider></ErrorBoundary>;
+  return <ErrorBoundary><Router /></ErrorBoundary>;
 }

@@ -1,8 +1,9 @@
 /** Evidence Grid: mineral-white surfaces, a visible information rail, and restrained audit-blue interaction. */
-import React, { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { assets, englishNavItems, navItems, products } from "@/lib/site";
+import { SITE, aciklamaYap, baslikYap, dilCifti, yolDuzelt } from "@/lib/seo";
 import { ssrMeta } from "@/lib/ssrMeta";
 
 type PageFrameProps = {
@@ -12,12 +13,16 @@ type PageFrameProps = {
   locale?: "tr" | "en";
   /** 4 Eki 2026: olmayan yollar icin noindex. Soft-404 duzeltmesi. */
   noindex?: boolean;
+  /** Paylaşım görseli (site köküne göre yol). Boşsa dilin genel görseli kullanılır. */
+  ogImage?: string;
+  ogType?: "website" | "article";
+  jsonLd?: object[];
 };
 
-function BrandLockup() {
+function BrandLockup({ locale }: { locale: "tr" | "en" }) {
   return (
-    <Link href="/" className="brand-lockup" aria-label="Nechh Robotics ana sayfa">
-      <img src={assets.mark} alt="" className="brand-mark" />
+    <Link href={locale === "en" ? "/en" : "/"} className="brand-lockup" aria-label={locale === "en" ? "Nechh Robotics home" : "Nechh Robotics ana sayfa"}>
+      <img src={assets.mark} alt="" className="brand-mark" width={43} height={43} />
       <span className="brand-wordmark">
         <strong>NECHH</strong>
         <small>ROBOTICS</small>
@@ -31,30 +36,55 @@ export function SiteHeader({ locale = "tr" }: { locale?: "tr" | "en" }) {
   const [isOpen, setIsOpen] = useState(false);
   const isEnglish = locale === "en";
   const items = isEnglish ? englishNavItems : navItems;
+  const cift = dilCifti(location);
+  const digerDil = isEnglish ? (cift?.tr ?? "/") : (cift?.en ?? "/en");
+  const ust = useRef<HTMLElement>(null);
+  const dugme = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setIsOpen(false);
   }, [location]);
 
+  // Menü açıkken odak başlık + panel içinde döner; Escape kapatır.
+  function klavye(event: KeyboardEvent) {
+    if (!isOpen) return;
+    if (event.key === "Escape") {
+      setIsOpen(false);
+      dugme.current?.focus();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const odaklar = Array.from(ust.current?.querySelectorAll<HTMLElement>("a[href], button") ?? []).filter((el) => el.offsetParent !== null);
+    const ilk = odaklar[0];
+    const son = odaklar[odaklar.length - 1];
+    if (event.shiftKey && document.activeElement === ilk) {
+      event.preventDefault();
+      son?.focus();
+    } else if (!event.shiftKey && document.activeElement === son) {
+      event.preventDefault();
+      ilk?.focus();
+    }
+  }
+
   return (
-    <header className="site-header">
+    <header className="site-header" ref={ust} onKeyDown={klavye}>
       <div className="header-frame">
-        <BrandLockup />
+        <BrandLockup locale={locale} />
         <nav className="desktop-nav" aria-label={isEnglish ? "Main navigation" : "Ana navigasyon"}>
           {items.map((item) => (
-            <Link key={item.href} href={item.href} className={location === item.href ? "nav-link is-active" : "nav-link"}>
+            <Link key={item.href} href={item.href} className={location === item.href ? "nav-link is-active" : "nav-link"} aria-current={location === item.href ? "page" : undefined}>
               {item.label}
             </Link>
           ))}
         </nav>
         <div className="header-actions">
-          <Link href={isEnglish ? "/" : "/en/"} className="language-switch" aria-label={isEnglish ? "Türkçe siteye geç" : "Switch to English site"}>{isEnglish ? "TR" : "EN"}</Link>
-          <button className="menu-toggle" type="button" onClick={() => setIsOpen((value) => !value)} aria-label={isOpen ? (isEnglish ? "Close menu" : "Menüyü kapat") : (isEnglish ? "Open menu" : "Menüyü aç")} aria-expanded={isOpen}>
+          <Link href={digerDil} hrefLang={isEnglish ? "tr" : "en"} className="language-switch" aria-label={isEnglish ? "Türkçe siteye geç" : "Switch to English site"}>{isEnglish ? "TR" : "EN"}</Link>
+          <button ref={dugme} className="menu-toggle" type="button" aria-controls="mobil-menu" onClick={() => setIsOpen((value) => !value)} aria-label={isOpen ? (isEnglish ? "Close menu" : "Menüyü kapat") : (isEnglish ? "Open menu" : "Menüyü aç")} aria-expanded={isOpen}>
             {isOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
-      <div className={isOpen ? "mobile-panel is-open" : "mobile-panel"}>
+      <div id="mobil-menu" className={isOpen ? "mobile-panel is-open" : "mobile-panel"} inert={!isOpen}>
         <nav aria-label={isEnglish ? "Mobile navigation" : "Mobil navigasyon"}>
           {items.map((item, index) => (
             <Link key={item.href} href={item.href} className="mobile-nav-link">
@@ -70,27 +100,23 @@ export function SiteHeader({ locale = "tr" }: { locale?: "tr" | "en" }) {
 export function SiteFooter({ locale = "tr" }: { locale?: "tr" | "en" }) {
   const isEnglish = locale === "en";
   const labels = isEnglish
-    ? { intro: "Vertical AI products and a systematic product-development approach for regulated industries.", discover: "Discover", products: "Products", contact: "Contact", solution: "Solutions", services: "Services", about: "About", resources: "Blog", request: "Contact page", country: "Türkiye-based vertical AI venture" }
-    : { intro: "Regülasyona tabi sektörler için dikey yapay zekâ ürünleri ve sistematik ürün geliştirme yaklaşımı.", discover: "Keşfedin", products: "Ürünler", contact: "İletişim", solution: "Çözümler", services: "Hizmetler", about: "Hakkımızda", resources: "Blog Yazıları", request: "İletişim sayfası", country: "Türkiye merkezli dikey yapay zekâ girişimi" };
-  const prefix = isEnglish ? "/en" : "";
+    ? { intro: "Apps and digital products that make everyday work easier, designed for each field.", discover: "Discover", products: "Products", contact: "Contact", request: "Contact page", mail: "Email", country: "Apps and digital products, made in Türkiye" }
+    : { intro: "Günlük işi kolaylaştıran, sektöre göre tasarlanmış uygulamalar ve dijital ürünler.", discover: "Keşfedin", products: "Ürünler", contact: "İletişim", request: "İletişim sayfası", mail: "E-posta", country: "Türkiye merkezli uygulama ve dijital ürün girişimi" };
+  const kesfet = isEnglish
+    ? [...englishNavItems.slice(0, -1), { label: "Product Updates", href: "/en/updates" }, { label: "Gallery", href: "/en/gallery" }]
+    : [...navItems.slice(0, -1), { label: "Ürün Güncellemeleri", href: "/guncellemeler" }, { label: "Galeri", href: "/galeri" }, { label: "Basın", href: "/basin" }];
   return (
     <footer className="site-footer">
       <div className="footer-topline" />
       <div className="footer-grid">
         <div className="footer-intro">
-          <BrandLockup />
+          <BrandLockup locale={locale} />
           <p>{labels.intro}</p>
           <a href="mailto:nechhlab.global@gmail.com" className="footer-mail">nechhlab.global@gmail.com <ArrowUpRight size={15} /></a>
         </div>
         <div className="footer-column">
           <span className="footer-label">{labels.discover}</span>
-          <Link href={`${prefix}/cozumler`.replace("/en/cozumler", "/en/solutions")}>{labels.solution}</Link>
-          <Link href={isEnglish ? "/en/services" : "/hizmetler"}>{labels.services}</Link>
-          <Link href={`${prefix}/ai-fabric`}>AI-Fabric</Link>
-          <Link href={`${prefix}/hakkimizda`.replace("/en/hakkimizda", "/en/about")}>{labels.about}</Link>
-          <Link href={`${prefix}/blog`.replace("/en/blog", "/en/blog")}>{labels.resources}</Link>
-          {!isEnglish && <Link href="/magaza">Mağaza</Link>}
-          {!isEnglish && <Link href="/galeri">Galeri</Link>}
+          {kesfet.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
         </div>
         <div className="footer-column">
           <span className="footer-label">{labels.products}</span>
@@ -100,14 +126,14 @@ export function SiteFooter({ locale = "tr" }: { locale?: "tr" | "en" }) {
           <span className="footer-label">{labels.contact}</span>
           <Link href={isEnglish ? "/en/contact" : "/iletisim"}>{labels.request}</Link>
           <a href="https://www.linkedin.com/in/nechh-r-5358a737a" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={13} /></a>
-          <a href="https://www.youtube.com/@nechhrobotics" target="_blank" rel="noreferrer">YouTube <ArrowUpRight size={13} /></a>
           <a href="https://www.instagram.com/nechhrobotics" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13} /></a>
           <a href="https://www.tiktok.com/@nechhrobotics" target="_blank" rel="noreferrer">TikTok <ArrowUpRight size={13} /></a>
           <a href="https://x.com/nechhrobotics" target="_blank" rel="noreferrer">X <ArrowUpRight size={13} /></a>
-          <a href="mailto:nechhlab.global@gmail.com">E-posta <ArrowUpRight size={13} /></a>
+          <a href="mailto:nechhlab.global@gmail.com">{labels.mail} <ArrowUpRight size={13} /></a>
         </div>
         <div className="footer-column">
           <span className="footer-label">{isEnglish ? "Legal" : "Yasal"}</span>
+          <Link href={isEnglish ? "/en/trust" : "/guven"}>{isEnglish ? "Trust centre" : "Güven ve gizlilik"}</Link>
           <Link href="/kvkk">KVKK</Link>
           <Link href="/gizlilik">{isEnglish ? "Privacy" : "Gizlilik"}</Link>
           <Link href="/iade">{isEnglish ? "Refunds" : "İade"}</Link>
@@ -123,20 +149,20 @@ export function SiteFooter({ locale = "tr" }: { locale?: "tr" | "en" }) {
   );
 }
 
-export function PageFrame({ children, title, description, locale = "tr", noindex = false }: PageFrameProps) {
-  // Prerender sırasında (window yokken) başlığı topla; tarayıcıda etkisiz.
+export function PageFrame({ children, title, description, locale = "tr", noindex = false, ogImage, ogType = "website", jsonLd }: PageFrameProps) {
+  const [location] = useLocation();
+  const baslik = baslikYap(location, title);
+  const aciklama = aciklamaYap(location, description);
+
+  // Prerender sırasında (window yokken) <head> bilgisini topla; tarayıcıda etkisiz.
   if (typeof window === "undefined") {
-    ssrMeta.title = title ? `${title} | Nechh Robotics` : "Nechh Robotics | Dikey Yapay Zekâ";
-    ssrMeta.description = description ?? "";
+    ssrMeta.current = { title: baslik, description: aciklama, locale, ogImage, ogType, jsonLd: jsonLd ?? [], alternates: noindex ? undefined : dilCifti(location) };
   }
 
   useEffect(() => {
-    document.title = title ? `${title} | Nechh Robotics` : "Nechh Robotics | Dikey Yapay Zekâ";
+    document.title = baslik;
     document.documentElement.lang = locale;
-    if (description) {
-      const tag = document.querySelector('meta[name="description"]');
-      if (tag) tag.setAttribute("content", description);
-    }
+    document.querySelector('meta[name="description"]')?.setAttribute("content", aciklama);
 
     // Canonical HER SAYFA İÇİN kendi adresini gösterir.
     // 12 Ağu 2026 dersi: kökte sabit "/" canonical bırakmak tüm siteyi
@@ -156,7 +182,8 @@ export function PageFrame({ children, title, description, locale = "tr", noindex
         robots.content = "noindex,follow";
       } else {
         if (robots) robots.remove();
-        const adres = `https://www.nechhrobotics.com${window.location.pathname}`.replace(/\/$/, "") || "https://www.nechhrobotics.com";
+        const yol = yolDuzelt(window.location.pathname);
+        const adres = SITE + (yol === "/" ? "" : yol);
         let bag = mevcutCanonical;
         if (!bag) {
           bag = document.createElement("link");
@@ -165,14 +192,14 @@ export function PageFrame({ children, title, description, locale = "tr", noindex
         }
         bag.href = adres;
       }
-      document.documentElement.lang = locale;
     }
-  }, [title, description, locale, noindex]);
+  }, [baslik, aciklama, locale, noindex]);
 
   return (
     <div className="site-root">
+      <a href="#icerik" className="atla">{locale === "en" ? "Skip to content" : "İçeriğe geç"}</a>
       <SiteHeader locale={locale} />
-      <main>{children}</main>
+      <main id="icerik">{children}</main>
       <SiteFooter locale={locale} />
     </div>
   );

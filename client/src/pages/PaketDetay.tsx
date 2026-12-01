@@ -2,53 +2,11 @@
 import { ArrowLeft, ArrowUpRight, Building2, Check, ShieldCheck } from "lucide-react";
 import { Link, useRoute } from "wouter";
 import { PageFrame } from "@/components/SiteShell";
-import { odeme, paketler, ucretliHizmetler } from "@/lib/site";
+import { paketSorulari, TESLIM_METNI, UYGULAMA_SIPARISI, VARSAYILAN_TESLIM } from "@/lib/paketBilgi";
+import { SITE } from "@/lib/seo";
+import { magazaGrubu, odeme, paketler, ucretliHizmetler } from "@/lib/site";
 
-/** 13 Eyl 2026: bu paketler Eco-Report'taki siparis formundan alinir. Form bir
- *  REFERANS KODU ve TCMB kuruyla TL tutari verir; Hasan'a bildirim gider, kit
- *  odeme onaylaninca firma adiyla e-postaya eklenir. IBAN burada gosterilmez:
- *  referanssiz gelen havale hangi siparise ait oldugu bilinmeden kalirdi. */
-const UYGULAMA_SIPARISI: Record<string, string> = {
-  "cbam-girisimci-kiti": "PRICE-002",
-  "cbam-aylik-calisma-alani": "PRICE-004",
-  "cbam-profesyonel-paket": "PRICE-006",
-  "cbam-basvuru-danismanligi": "PRICE-005",
-  "dora-tedarikci-hazirlik-kiti": "PRICE-008",
-  // 20 Eki 2026: modul kitleri de siparis formundan (KDV + hesap: kit o modulun raporunu acar).
-  "cra-uretici-hazirlik-kiti": "PRICE-014",
-  "nis2-kurulus-hazirlik-kiti": "PRICE-015",
-  "ai-act-sistem-hazirlik-kiti": "PRICE-016",
-  "csrd-kapsam-ve-deger-zinciri-kiti": "PRICE-017",
-  "eudr-operator-hazirlik-kiti": "PRICE-018",
-  "dpp-hazirlik-kiti": "PRICE-019",
-  // 14 Eyl 2026: sablon paketleri de siparis formundan (kod eslesmesi Eco-Report
-  // run_kit_checks'te site.ts ve backend'le karsilastirilir).
-  "kvkk-sablon-paketi": "PRICE-009",
-  "isg-sablon-paketi": "PRICE-010",
-  "gdpr-baslangic-paketi": "PRICE-011",
-  "efatura-gecis-paketi": "PRICE-012",
-  "yz-is-promptu-paketi": "PRICE-013",
-};
 const SIPARIS_ADRESI = "https://ecoreport.nechhrobotics.com/";
-
-// 20 Eki 2026: ucuncu adim paket turune gore — aylik calisma alaninda dosya degil hesap
-// baglantisi gider; CBAM kiti dosyalarla birlikte Eco-Report hesabi da acar.
-const MODUL_KITI_TESLIM =
-  "Ödeme hesaba geçince kit dosyaları firmanız adına e-postanıza gelir; ayrıca bu modülün sonucunu ve PDF raporunu alacağınız Eco-Report hesap bağlantısı gönderilir.";
-const TESLIM_METNI: Record<string, string> = {
-  "PRICE-008": MODUL_KITI_TESLIM,
-  "PRICE-014": MODUL_KITI_TESLIM,
-  "PRICE-015": MODUL_KITI_TESLIM,
-  "PRICE-016": MODUL_KITI_TESLIM,
-  "PRICE-017": MODUL_KITI_TESLIM,
-  "PRICE-018": MODUL_KITI_TESLIM,
-  "PRICE-019": MODUL_KITI_TESLIM,
-  "PRICE-009": MODUL_KITI_TESLIM,
-  "PRICE-011": MODUL_KITI_TESLIM,
-  "PRICE-004": "Ödeme hesaba geçince Eco-Report hesap şifre bağlantınız e-postanıza gelir; CBAM ve tüm modüller 30 gün açıktır.",
-  "PRICE-002": "Ödeme hesaba geçince kit dosyaları firmanız adına e-postanıza gelir; ayrıca 1 ürün ve 1 dönem için Eco-Report hesap bağlantısı gönderilir.",
-  "PRICE-005": "Ödeme hesaba geçince çalışmayı planlamak için sizinle iletişime geçilir.",
-};
 
 // 21 Eki 2026: odemeden once guven — paketin modulune ait ornek rapor (kurgusal veri, gecersiz
 // Rapor No) ve firma basina bir ucretsiz ilk rapor. Uygulamada raporu olmayan sablon paketlerinde yok.
@@ -112,7 +70,7 @@ function UygulamaSiparisKutusu({ paketKodu }: { paketKodu: string }) {
         <li>
           <span>3</span>
           <p>
-            {TESLIM_METNI[paketKodu] ?? "Ödeme hesaba geçince paket, firmanız adına lisanslanmış olarak e-postanıza gelir."}
+            {TESLIM_METNI[paketKodu] ?? VARSAYILAN_TESLIM}
           </p>
         </li>
       </ol>
@@ -181,7 +139,7 @@ export default function PaketDetay() {
 
   if (!paket && !hizmet) {
     return (
-      <PageFrame title="Paket bulunamadı" description="Aradığınız paket mağazada yer almıyor.">
+      <PageFrame title="Paket bulunamadı" description="Aradığınız paket mağazada yer almıyor." noindex>
         <section className="not-found">
           <h1>Bu paket mağazada yok.</h1>
           <p>Adres değişmiş olabilir. Mağazadaki güncel listeye göz atın.</p>
@@ -199,16 +157,33 @@ export default function PaketDetay() {
   const sinir = paket?.sinir ?? hizmet!.sinir;
 
   return (
-    <PageFrame title={paket?.seoBaslik ?? hizmet?.seoBaslik ?? ad} description={ozet}>
+    <PageFrame
+      title={paket?.seoBaslik ?? hizmet?.seoBaslik ?? ad}
+      description={ozet}
+      jsonLd={[{
+        "@type": hizmet ? "Service" : "Product",
+        name: ad,
+        description: ozet,
+        ...(hizmet ? { provider: { "@type": "Organization", name: "Nechh Robotics", url: SITE } } : { brand: { "@type": "Brand", name: "Nechh Robotics" }, image: `${SITE}/medya/og-tr.jpg` }),
+        offers: { "@type": "Offer", price: fiyat.replace(/[^0-9,]/g, "").replace(",", "."), priceCurrency: "EUR", availability: "https://schema.org/InStock", url: `${SITE}/magaza/${slug}` },
+      }]}
+    >
       <section className="paket-hero">
         <Link href="/magaza" className="article-back"><ArrowLeft size={15} /> MAĞAZA</Link>
-        <p className="eyebrow">{aile}</p>
+        <p className="eyebrow">{magazaGrubu(slug!)?.ad} · {aile}</p>
         <h1>{ad}</h1>
         <p className="paket-hero-ozet">{ozet}</p>
         <div className="paket-hero-fiyat">
           <strong>{fiyat}</strong>
           <small>{fiyatNot}</small>
         </div>
+      </section>
+
+      <section className="sss-bolum">
+        <p className="eyebrow">SATIN ALMADAN ÖNCE</p>
+        <dl className="paket-sorular">
+          {paketSorulari(slug!, ozet, sinir, Boolean(hizmet)).map(([soru, cevap]) => <div key={soru}><dt>{soru}</dt><dd>{cevap}</dd></div>)}
+        </dl>
       </section>
 
       <section className="paket-govde">

@@ -1,16 +1,14 @@
 /**
  * Her rota için gerçek HTML üretir.
  *
- * Neden: site bir React SPA. Sunucu boş <div id="root"> gönderiyor, içeriği
- * tarayıcı çiziyor. Arama motorları bunu çoğu zaman okuyabiliyor ama garanti
- * değil — 38 TR + 12 EN blog yazısını buna bırakmak riskli.
+ * Neden: site bir React SPA. Sunucu boş <div id="root"> gönderiyor, içeriği tarayıcı çiziyor.
+ * Arama motorları ve paylaşım önizlemeleri (WhatsApp, LinkedIn) JavaScript'e bırakılamaz.
  *
- * Ne yapar: dist/index.html'i şablon alır, her rotayı sunucuda render eder,
- * <div id="root"> içine gerçek içeriği yazar, başlık/açıklama/canonical'ı
- * doğru değerlerle doldurup dist/<rota>/index.html olarak kaydeder.
+ * Ne yapar: dist/index.html'i şablon alır, sitemap'teki her rotayı render eder; başlık, açıklama,
+ * canonical, hreflang, Open Graph, Twitter ve JSON-LD bilgisini yazıp dist/<rota>.html olarak kaydeder.
  *
- * Vercel sırası: redirects -> filesystem -> rewrites. Statik dosya önce
- * kontrol edildiği için bu dosyalar SPA fallback'ten önce servis edilir.
+ * 1 Ara 2026: dosyalar <rota>/index.html yerine <rota>.html. Cloudflare Pages klasörlü dosyada
+ * /rota -> /rota/ 308 yönlendirmesi yapıyor, canonical ve sitemap adresleri yönlendirmeye düşüyordu.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -31,17 +29,52 @@ const yollar = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
 const sablon = fs.readFileSync(path.join(DIST, "index.html"), "utf-8");
 
 // 4 Eki 2026'da yakalandi: sablon dist/index.html'den okunuyor ve bu dosya ayni scriptin
-// "/" ciktisiyla UZERINE YAZILIYOR. Dolayisiyla `npm run prerender` tek basina ikinci kez
-// kosulursa sablon artik bos bir kabuk degil, prerender edilmis bir sayfadir: icerik iki kez
-// gomulur ve canonical/baslik bozulur. Bu yuzden sablonun temiz oldugu DOGRULANIR.
+// "/" ciktisiyla UZERINE YAZILIYOR. Bu yuzden sablonun temiz oldugu DOGRULANIR.
 if (!sablon.includes('<div id="root"></div>') || sablon.includes('rel="canonical"')) {
   console.error("prerender: dist/index.html temiz bir sablon degil (onceki prerender ciktisi).");
   console.error("  Cozum: tam derleme kosulmali -> npm run build");
   process.exit(1);
 }
 
-function kacir(x) {
-  return String(x).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const kacir = (x) => String(x).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const adres = (yol) => (yol === "/" ? SITE : `${SITE}${yol}`);
+
+function bas(yol, m) {
+  const url = adres(yol);
+  const gorsel = SITE + (m.ogImage ?? `/medya/og-${m.locale}.jpg`);
+  const meta = [
+    ["property", "og:title", m.title],
+    ["property", "og:description", m.description],
+    ["property", "og:url", url],
+    ["property", "og:image", gorsel],
+    ["property", "og:type", m.ogType],
+    ["property", "og:site_name", "Nechh Robotics"],
+    ["property", "og:locale", m.locale === "en" ? "en_US" : "tr_TR"],
+    ["name", "twitter:card", m.ogImage ? "summary" : "summary_large_image"],
+    ["name", "twitter:title", m.title],
+    ["name", "twitter:description", m.description],
+    ["name", "twitter:image", gorsel],
+  ].map(([tur, ad, deger]) => `<meta ${tur}="${ad}" content="${kacir(deger)}" />`);
+  const baglar = [`<link rel="canonical" href="${url}" />`];
+  if (m.alternates) {
+    baglar.push(`<link rel="alternate" hreflang="tr" href="${adres(m.alternates.tr)}" />`);
+    baglar.push(`<link rel="alternate" hreflang="en" href="${adres(m.alternates.en)}" />`);
+    baglar.push(`<link rel="alternate" hreflang="x-default" href="${adres(m.alternates.tr)}" />`);
+  }
+  const ld = m.jsonLd.map(
+    (o) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...o }).replace(/</g, "\\u003c")}</script>`,
+  );
+  return [...baglar, ...meta, ...ld].map((s) => `    ${s}\n`).join("");
+}
+
+// String.replace ikinci parametresindeki "$" ozel anlam tasir; icerik fonksiyonla verilir.
+function doldur(m, ek) {
+  return sablon
+    .replace('<html lang="tr">', `<html lang="${m.locale}">`)
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${kacir(m.title)}</title>`)
+    .replace(/<meta name="description" content="[^"]*"\s*\/>/, () => `<meta name="description" content="${kacir(m.description)}" />`)
+    .replace('<div id="root"></div>', () => `<div id="root">${m.html}</div>`)
+    .replace("</head>", () => `${ek}  </head>`);
 }
 
 let yazilan = 0;
@@ -49,28 +82,11 @@ let hatali = 0;
 
 for (const yol of yollar) {
   try {
-    const { html, title, description } = render(yol);
-
-    const kanonik = yol === "/" ? SITE : `${SITE}${yol.replace(/\/$/, "")}`;
-    const dil = yol.startsWith("/en") ? "en" : "tr";
-
-    let sayfa = sablon
-      .replace('<html lang="tr">', `<html lang="${dil}">`)
-      .replace(/<title>[^<]*<\/title>/, `<title>${kacir(title || "Nechh Robotics")}</title>`)
-      .replace('<div id="root"></div>', `<div id="root">${html}</div>`);
-
-    if (description) {
-      sayfa = sayfa.replace(
-        /<meta name="description" content="[^"]*"\s*\/>/,
-        `<meta name="description" content="${kacir(description)}" />`,
-      );
-    }
-    sayfa = sayfa.replace("</head>", `  <link rel="canonical" href="${kanonik}" />\n  </head>`);
-
-    const hedef =
-      yol === "/" ? path.join(DIST, "index.html") : path.join(DIST, yol, "index.html");
+    const m = await render(yol);
+    if (!m.title || !m.description) throw new Error("başlık ya da açıklama boş");
+    const hedef = path.join(DIST, yol === "/" ? "index.html" : `${yol}.html`);
     fs.mkdirSync(path.dirname(hedef), { recursive: true });
-    fs.writeFileSync(hedef, sayfa, "utf-8");
+    fs.writeFileSync(hedef, doldur(m, bas(yol, m)), "utf-8");
     yazilan++;
   } catch (hata) {
     hatali++;
@@ -78,39 +94,13 @@ for (const yol of yollar) {
   }
 }
 
-// 4 Eki 2026: DINAMIK rota aileleri (/blog/:slug gibi) icin fallback. Eskiden /index.html'e
-// yeniden yaziliyordu; o dosya prerender edilmis ANASAYFA oldugu icin bilinmeyen bir slug
-// anasayfanin canonical'ini basiyordu (cop adres anasayfanin kopyasi gibi gorunur). Bu kabuk
-// canonical TASIMAZ ve robots noindex tasir; gecerli bir eski makale acildiginda istemci
-// tarafi kendi canonical'ini yazar ve noindex'i kaldirir (PageFrame).
+// Olmayan yol: Pages dist/404.html'i 404 durum koduyla verir. Canonical TASIMAZ, noindex tasir.
 {
-  let kabuk = sablon
-    .replace(/<title>[^<]*<\/title>/, "<title>Nechh Robotics</title>")
-    .replace("</head>", '  <meta name="robots" content="noindex,follow" />\n</head>');
-  kabuk = kabuk.replace(/\s*<link rel="canonical"[^>]*>/g, "");
-  if (kabuk.includes('rel="canonical"') || !kabuk.includes('<div id="root"></div>')) {
-    throw new Error("spa.html bozuk: canonical kalmis ya da kok bos degil");
-  }
-  fs.writeFileSync(path.join(DIST, "spa.html"), kabuk, "utf-8");
-  console.log("prerender: spa.html yazıldı (dinamik fallback; canonical yok, robots noindex)");
-}
-
-// 4 Eki 2026 soft-404 duzeltmesi: Vercel, eslesmeyen yol icin dist/404.html'i 404 statusuyle
-// servis eder. Bu dosya /404 rotasindan uretilir; canonical TASIMAZ, robots noindex tasir.
-{
-  const { html, title } = render("/404");
-  let sayfa = sablon
-    .replace(/<title>[^<]*<\/title>/, `<title>${kacir(title || "Sayfa bulunamadı")}</title>`)
-    .replace('<div id="root"></div>', `<div id="root">${html}</div>`)
-    .replace("</head>", '  <meta name="robots" content="noindex,follow" />\n  </head>');
-  // Sablondan gelmis olabilecek canonical SILINIR: olmayan sayfa hicbir adresi temsil etmez.
-  sayfa = sayfa.replace(/\s*<link rel="canonical"[^>]*>/g, "");
-  if (sayfa.includes('rel="canonical"')) {
-    throw new Error("404.html canonical tasiyor: soft-404 duzeltmesi bozulmus");
-  }
+  const m = await render("/404");
+  const sayfa = doldur({ ...m, description: m.description || m.title }, '    <meta name="robots" content="noindex,follow" />\n');
+  if (sayfa.includes('rel="canonical"')) throw new Error("404.html canonical tasiyor: soft-404 duzeltmesi bozulmus");
   fs.writeFileSync(path.join(DIST, "404.html"), sayfa, "utf-8");
-  console.log("prerender: 404.html yazıldı (canonical yok, robots noindex)");
 }
 
-console.log(`\nprerender: ${yazilan} sayfa yazıldı, ${hatali} hata`);
+console.log(`\nprerender: ${yazilan} sayfa + 404.html yazıldı, ${hatali} hata`);
 if (hatali > 0) process.exit(1);

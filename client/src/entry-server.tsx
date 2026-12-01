@@ -1,16 +1,24 @@
 /** Prerender girişi: her rota için gerçek HTML üretir. */
-import { renderToString } from "react-dom/server";
+import { prerenderToNodeStream } from "react-dom/static";
 import { Router } from "wouter";
 import App from "./App";
-import { ssrMeta } from "./lib/ssrMeta";
+import { bosMeta, ssrMeta } from "./lib/ssrMeta";
 
-export function render(yol: string) {
-  ssrMeta.title = "";
-  ssrMeta.description = "";
-  const html = renderToString(
+/** renderToString lazy sayfaları beklemez; prerender bekler. Sayfalar SIRAYLA üretilmeli (ssrMeta ortaktır). */
+export async function render(yol: string) {
+  ssrMeta.current = bosMeta();
+  const { prelude } = await prerenderToNodeStream(
     <Router ssrPath={yol}>
       <App />
     </Router>,
+    { progressiveChunkSize: Infinity, onError: (hata) => { throw hata; } },
   );
-  return { html, title: ssrMeta.title, description: ssrMeta.description };
+  let html = "";
+  for await (const parca of prelude) html += parca;
+  // React 19 <img> için otomatik preload ekler; gövde içine girmesin.
+  html = html.replace(/<link rel="preload"[^>]*>/g, "");
+  return { html, ...ssrMeta.current };
 }
+
+// seo-kontrol.mjs derlenmiş bu dosyadan okur (Cloudflare'in Node sürümü .ts dosyasını doğrudan açamayabilir).
+export { ALANLAR, oner } from "./lib/urunBul";

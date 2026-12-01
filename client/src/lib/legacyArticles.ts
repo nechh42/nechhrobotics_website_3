@@ -402,8 +402,8 @@ export const legacyArticles: LegacyArticle[] = [
     ]
   },
   {
-    "slug": "blog-efatura-e-ar%C5%9Fiv-farklari",
-    "path": "/blog/blog-efatura-e-ar%C5%9Fiv-farklari",
+    "slug": "blog-efatura-e-arsiv-farklari",
+    "path": "/blog/blog-efatura-e-arsiv-farklari",
     "title": "E-Fatura ve E-Arşiv Arasındaki Farklar [Karşılaştırma Tablosu]",
     "category": "E-INVOICING",
     "excerpt": "E-fatura, belirli şirketler arası elektronik fatura formatıdır; e-arşiv ise B2C ve küçük B2B işlemlerinin elektronik arşiv versiyonudur. Bu iki sistem arasındaki fark, hangi müşteriye ve hangi işlem türüne göre kullanıla",
