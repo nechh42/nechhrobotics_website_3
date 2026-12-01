@@ -1,5 +1,5 @@
 /** İletişim formu: iletisim-api Worker'ına gönderir; e-posta uygulaması yalnız yedek yoldur. */
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "wouter";
 import { buildContactMailto } from "@/lib/contactMailto";
@@ -33,6 +33,13 @@ export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
   const [kvkk, setKvkk] = useState(false);
   const [website, setWebsite] = useState("");
   const [durum, setDurum] = useState<"bos" | "gidiyor" | "ok" | "sinir" | "hata">("bos");
+
+  // Sohbet balonu telefonda formu örtüyor; bu sayfada gizlenir (canli-destek.js de burada yüklemez).
+  useEffect(() => {
+    const tawk = () => (window as { Tawk_API?: { hideWidget?: () => void; showWidget?: () => void } }).Tawk_API;
+    tawk()?.hideWidget?.();
+    return () => tawk()?.showWidget?.();
+  }, []);
 
   const alan = (ad: keyof typeof BOS) => ({
     name: ad,

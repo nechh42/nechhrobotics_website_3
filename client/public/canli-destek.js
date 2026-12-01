@@ -6,6 +6,7 @@
   var olaylar = ["pointerdown", "keydown", "scroll"];
 
   function yukle() {
+    if (/^\/(iletisim|en\/contact)\/?$/.test(location.pathname)) return; // formu örtmesin
     olaylar.forEach(function (o) { window.removeEventListener(o, yukle); });
     var s = document.createElement("script");
     s.async = true;

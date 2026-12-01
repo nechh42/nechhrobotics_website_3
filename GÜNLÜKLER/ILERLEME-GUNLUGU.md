@@ -1849,3 +1849,10 @@ Kaynak: `PROJE HAVUZU\nechhrobotics.com — Derin Site Analiz Raporu.pdf`
 - **YouTube** (kanal 404) siteden ve sameAs'tan kaldırıldı.
 - **İletişim formu sunucusu HAZIR, KAPALI:** `iletisim-api/` (README'de açma adımları). Resend anahtarının kullanımı Hasan onayı bekliyor; D1 `iletisim-api` boş olarak açıldı. Form şimdilik e-posta uygulamasını açar.
 - Ölçüm (yerel Pages taklidi): 150/150 adres yönlendirmesiz 200, seo-kontrol 0 hata, 21 sayfa × 3 genişlikte taşma/konsol hatası yok.
+
+## 1 ARALIK 2026 (2) — Kalan işler (Claude; Hasan: "video bu olacak, form hazırla, yapılmayanları bitir")
+- **Tek video:** `nechh-robotics.mp4` (10 sn marka filmi, 6,6 → 2,8 MB; kaynak `Desktop\TİKTOK -YOUTUBE VİDEOLARI\NECHH ROBOTİCS`). Eski tanıtım videosu siteden kalktı (aslı `GÖRSELLER/tanitim`de).
+- **İletişim formu YAYINDA:** Worker `iletisim-api` + D1; Resend anahtarı LaPaglia ile ortak (Hasan onayı). Deneme mesajı kaydedildi ve iletildi. Gizlilik 4.a eklendi. Form sayfasında Tawk gizli (telefonda formu örtüyordu).
+- **Ekran görüntüleri:** 7 uygulama, `client/public/medya/ekran` (toplam 0,6 MB; mağaza görsellerinden; EN seti LaPaglia/Emotice/PALETRA).
+- **Sıradaki çalışmalar:** satılan EUDR/NIS2/DORA/DPP listeden çıktı.
+- **KVKK sayfası:** HeliaLoop veritabanı yeri Singapur olarak düzeltildi (DNS ile ölçüldü: 2406:da18 = AWS ap-southeast-1); Craftgate satırı kalktı (ödeme EFT).
