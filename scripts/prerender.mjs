@@ -67,13 +67,14 @@ function bas(yol, m) {
   return [...baglar, ...meta, ...ld].map((s) => `    ${s}\n`).join("");
 }
 
+// email_off: Cloudflare e-posta gizlemesi metni degistirince React hydration hatasi (#418) veriyordu.
 // String.replace ikinci parametresindeki "$" ozel anlam tasir; icerik fonksiyonla verilir.
 function doldur(m, ek) {
   return sablon
     .replace('<html lang="tr">', `<html lang="${m.locale}">`)
     .replace(/<title>[^<]*<\/title>/, () => `<title>${kacir(m.title)}</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/>/, () => `<meta name="description" content="${kacir(m.description)}" />`)
-    .replace('<div id="root"></div>', () => `<div id="root">${m.html}</div>`)
+    .replace('<div id="root"></div>', () => `<!--email_off--><div id="root">${m.html}</div><!--/email_off-->`)
     .replace("</head>", () => `${ek}  </head>`);
 }
 
