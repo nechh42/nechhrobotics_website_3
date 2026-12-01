@@ -32,7 +32,9 @@
 /products/kaynaklar /blog 301
 /kaynaklar/* /blog/:splat 301
 /blog/blog-efatura-e-ar%C5%9Fiv-farklari /blog/blog-efatura-e-arsiv-farklari 301
-/medya/video/nechhrobotics-tanitim.mp4 /medya/video/nechhrobotics-tanitim-720.mp4 301
+/medya/video/nechhrobotics-tanitim.mp4 /medya/video/nechh-robotics.mp4 301
+/medya/video/nechhrobotics-tanitim-720.mp4 /medya/video/nechh-robotics.mp4 301
+/medya/video/nechhrobotics-tanitim-480.mp4 /medya/video/nechh-robotics.mp4 301
 /products/cbam-assistant /cozumler/eco-report 301
 /products/tonsora /cozumler/tonsora 301
 /products/magaza /magaza 301

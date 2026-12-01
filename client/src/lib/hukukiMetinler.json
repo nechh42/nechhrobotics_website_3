@@ -5,7 +5,7 @@
     "bloklar": [
       {
         "tip": "li",
-        "metin": "Yasal KVKK & Veri Güvenliği HeliaLoop'ta kişisel sağlık verileriniz 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında işlenmekte ve saklanmaktadır. Son güncelleme: Haziran 2026. ✅ KVKK Uyumlu 🔒 SSL / TLS Şifreleme 🏥 Sağlık Verisi Özel Koruması 🇹🇷 Türkiye Sunucuları (Supabase EU) Veri Sorumlusu Kim İşliyor? Nechh Robotics — HeliaLoop İletişim: nechhlab.global@gmail.com Konu: KVKK & Veri Güvenliği Talepleri HeliaLoop, Nechh Robotics bünyesinde geliştirilen ve işletilen bir SaaS sağlık platformudur. İşlenen Veriler Hangi Veriler Toplanıyor? Hasta Verileri Ad, soyad, e-posta, telefon"
+        "metin": "Yasal KVKK & Veri Güvenliği HeliaLoop'ta kişisel sağlık verileriniz 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında işlenmekte ve saklanmaktadır. Son güncelleme: 1 Aralık 2026. ✅ KVKK Uyumlu 🔒 SSL / TLS Şifreleme 🏥 Sağlık Verisi Özel Koruması 🌏 Sunucular: Singapur (Supabase) Veri Sorumlusu Kim İşliyor? Nechh Robotics — HeliaLoop İletişim: nechhlab.global@gmail.com Konu: KVKK & Veri Güvenliği Talepleri HeliaLoop, Nechh Robotics bünyesinde geliştirilen ve işletilen bir SaaS sağlık platformudur. İşlenen Veriler Hangi Veriler Toplanıyor? Hasta Verileri Ad, soyad, e-posta, telefon"
       },
       {
         "tip": "li",
@@ -73,7 +73,7 @@
       },
       {
         "tip": "p",
-        "metin": "HeliaLoop, Supabase (PostgreSQL) altyapısını kullanmaktadır. Sunucular Avrupa Birliği (Frankfurt) veri merkezindedir. GDPR uyumlu SOC 2 Type II sertifikalı altyapı."
+        "metin": "HeliaLoop, Supabase (PostgreSQL) altyapısını kullanmaktadır. Veritabanı sunucuları Singapur (AWS ap-southeast-1) veri merkezindedir; veriler bu nedenle KVKK md. 9 kapsamında yurt dışına aktarılır. Ayrıntı: HeliaLoop Gizlilik Politikası, madde 4 (nechhrobotics.com/helialoop/gizlilik)."
       },
       {
         "tip": "h3",
@@ -125,7 +125,7 @@
       },
       {
         "tip": "li",
-        "metin": "Sağlık kayıtları: Hesap silme talebinden itibaren en fazla 3 yıl (yasal yükümlülük)"
+        "metin": "Sağlık kayıtları: HeliaLoop Gizlilik Politikası madde 5'teki sürelerle"
       },
       {
         "tip": "li",
@@ -133,7 +133,7 @@
       },
       {
         "tip": "li",
-        "metin": "Ödeme bilgileri: Craftgate güvenli kasasında saklanır, HeliaLoop sunucularında kart bilgisi tutulmaz"
+        "metin": "Ödeme: banka havalesi/EFT ile alınır; kart bilgisi alınmaz ve saklanmaz"
       }
     ]
   },
@@ -303,7 +303,7 @@
       },
       {
         "tip": "li",
-        "metin": "Altyapı hizmeti sağlayan iş ortaklarıyla (Cloudflare, Supabase) — yalnızca teknik gereklilik kapsamında."
+        "metin": "Altyapı hizmeti sağlayan iş ortaklarıyla (Cloudflare, Supabase, Resend) — yalnızca teknik gereklilik kapsamında."
       },
       {
         "tip": "p",
@@ -316,6 +316,30 @@
       {
         "tip": "p",
         "metin": "Web sitemizde analiz aracı (Google Analytics) kullanılmaz. Sohbet balonu (Tawk.to) siz sayfayla etkileşime geçince yüklenir ve kendi çerezlerini kullanabilir. Blog yazısı sayfalarında Google AdSense yüklenebilir; Google bu sayfalarda reklam çerezleri kullanabilir. Çerezleri tarayıcınızın ayarlarından engelleyebilirsiniz. Mobil uygulamalarımızda reklam çerezi bulunmaz."
+      },
+      {
+        "tip": "h2",
+        "metin": "4.a Web sitesi iletişim formu"
+      },
+      {
+        "tip": "li",
+        "metin": "Veri sorumlusu: Nechh Robotics (bireysel geliştirici), nechhlab.global@gmail.com."
+      },
+      {
+        "tip": "li",
+        "metin": "İşlenen veriler: ad soyad, e-posta, varsa kurum, konu ve mesaj metni. Kötüye kullanımı önlemek için IP adresinizin geri döndürülemez özeti."
+      },
+      {
+        "tip": "li",
+        "metin": "Amaç ve hukuki sebep: talebinize yanıt vermek (6698 sayılı Kanun md. 5/2-c ve 5/2-f). Pazarlama için kullanılmaz."
+      },
+      {
+        "tip": "li",
+        "metin": "Aktarım: mesaj Cloudflare üzerinde saklanır, Resend aracılığıyla Gmail kutumuza iletilir; bu servislerin sunucuları yurt dışındadır. Bunu istemezseniz formu kullanmayın."
+      },
+      {
+        "tip": "li",
+        "metin": "Saklama: en fazla 2 yıl; isterseniz daha önce silinir. Sağlık verisi, dava dosyası, kimlik numarası veya şifre göndermeyin."
       },
       {
         "tip": "h2",

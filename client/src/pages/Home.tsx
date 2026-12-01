@@ -56,6 +56,15 @@ function AnaSayfa({ locale }: { locale: "tr" | "en" }) {
 
       <UcKategori locale={locale} />
 
+      <section className="video-serit">
+        <div className="video-serit-lead">
+          <p className="eyebrow">NECHH ROBOTICS</p>
+          <h2>Intelligence <em>in motion.</em></h2>
+          <p>{en ? "Our brand film, 10 seconds." : "Marka filmimiz, 10 saniye."}</p>
+        </div>
+        <KurumsalVideo locale={locale} />
+      </section>
+
       <section className="solutions-section" id="cozumler">
         <SectionLead number="02" eyebrow={en ? "FEATURED APPS" : "ÖNE ÇIKAN UYGULAMALAR"} title={en ? <>On the App Store<br /><em>and Google Play.</em></> : <>App Store'da<br /><em>ve Google Play'de.</em></>} copy={en ? "Apps that are live in both stores today." : "Bugün iki mağazada birden yayında olan uygulamalar."} />
         <div className="solutions-list">{one.map((product) => <ProductCard key={product.slug} product={product} locale={locale} />)}</div>
@@ -155,17 +164,6 @@ function AnaSayfa({ locale }: { locale: "tr" | "en" }) {
               </article>
             ))}
           </div>
-        </section>
-      )}
-
-      {!en && (
-        <section className="video-serit">
-          <div className="video-serit-lead">
-            <p className="eyebrow">TANITIM</p>
-            <h2>Uyum ürünlerimizi <em>videoda</em> izleyin.</h2>
-            <p>Regülasyona tabi sektörler için geliştirdiğimiz ürünlerin tanıtımı (3,5 dakika).</p>
-          </div>
-          <KurumsalVideo />
         </section>
       )}
 

@@ -1282,29 +1282,22 @@ export type YolHaritasiKalemi = {
 /** Kaynak: NECHH CORE -ÇALIŞMALARI/nechh_nis_rehber.md → 15. Karar Matrisi.
  *  Sıralama oradaki faz kararına birebir uyar. Hiçbiri "canlı" değildir;
  *  sayfada da öyle yazar — vaat edilmez, çalışma alanı olarak anlatılır. */
+// 1 Ara 2026: EUDR, NIS2, DORA ve DPP çıkarıldı; Eco-Report modülü ve kit olarak zaten satılıyor.
 export const yolHaritasi: YolHaritasiKalemi[] = [
-  { kod: "01", ad: "EUDR Uyum Asistanı", bolge: "AB", faz: "Faz 1", durum: "hazirlik",
-    aciklama: "Ormansızlaşmasız ürün beyanı: Ek I kapsam taraması, ülke kıyaslaması ve coğrafi konum doğrulaması." },
-  { kod: "02", ad: "YMM Tasdik Raporu", bolge: "TR", faz: "Faz 1", durum: "hazirlik",
+  { kod: "01", ad: "YMM Tasdik Raporu", bolge: "TR", faz: "Faz 1", durum: "hazirlik",
     aciklama: "Tasdik raporu hazırlığında belge toplama ve kontrol adımlarının tek akışta toplanması." },
-  { kod: "03", ad: "Atık Yönetim Planı", bolge: "TR", faz: "Faz 2", durum: "planli",
+  { kod: "02", ad: "Atık Yönetim Planı", bolge: "TR", faz: "Faz 2", durum: "planli",
     aciklama: "Atık envanteri, plan hazırlığı ve yükümlülük takibi için çalışma alanı." },
-  { kod: "04", ad: "NIS2 Uyum Takibi", bolge: "AB", faz: "Faz 2", durum: "planli",
-    aciklama: "Kapsam belirleme, risk yönetimi kayıtları ve olay bildirimi hazırlığı." },
-  { kod: "05", ad: "DORA Uyum Takibi", bolge: "AB", faz: "Faz 2", durum: "planli",
-    aciklama: "Dijital operasyonel dayanıklılık kayıtlarının derlenmesi ve gözden geçirilmesi." },
-  { kod: "06", ad: "EKB Dijital Platformu", bolge: "TR", faz: "Faz 2", durum: "planli",
+  { kod: "03", ad: "EKB Dijital Platformu", bolge: "TR", faz: "Faz 2", durum: "planli",
     aciklama: "Enerji kimlik belgesi süreçlerinin dijital takibi." },
-  { kod: "07", ad: "TISAX Hazırlık", bolge: "Global", faz: "Faz 3", durum: "planli",
+  { kod: "04", ad: "TISAX Hazırlık", bolge: "Global", faz: "Faz 3", durum: "planli",
     aciklama: "Otomotiv tedarik zincirinde bilgi güvenliği öz değerlendirme hazırlığı." },
-  { kod: "08", ad: "Dijital Ürün Pasaportu", bolge: "AB", faz: "Faz 4", durum: "planli",
-    aciklama: "Ürün yaşam döngüsü ve malzeme verisinin derlenmesi. Pazar henüz açılmadı." },
 ];
 
+/** Sitedeki TEK video (Hasan, 1 Ara 2026). */
 export const kurumsalVideo = {
-  dosya: "/medya/video/nechhrobotics-tanitim-720.mp4",
-  mobil: "/medya/video/nechhrobotics-tanitim-480.mp4",
-  kapak: "/medya/video-kapak.jpg",
+  dosya: "/medya/video/nechh-robotics.mp4",
+  kapak: "/medya/nechh-robotics-kapak.jpg",
 };
 
 // 11 Kas 2026 (Hasan): galeride yalnız kurumsal tanıtım videosu + her uygulamanın logosu kalır.

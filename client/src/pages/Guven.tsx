@@ -67,7 +67,7 @@ function GuvenMerkezi({ locale }: { locale: "tr" | "en" }) {
         <article>
           <div><h2>{en ? "This website" : "Bu web sitesi"}</h2></div>
           <div>
-            <p>{en ? "The contact form opens your own email app; the website does not store your message. The chat bubble (Tawk.to) loads only after you interact with the page; what you write there is kept by Tawk.to. Google AdSense may load on blog article pages." : "İletişim formu kendi e-posta uygulamanızı açar; mesajınız sitede saklanmaz. Sohbet balonu (Tawk.to) siz sayfayla etkileşime geçince yüklenir; orada yazdıklarınız Tawk.to tarafından saklanır. Blog yazısı sayfalarında Google AdSense yüklenebilir."}</p>
+            <p>{en ? "Contact form messages are stored on Cloudflare and delivered to our mailbox through Resend, so that we can reply. The chat bubble (Tawk.to) loads only after you interact with the page; what you write there is kept by Tawk.to. Google AdSense may load on blog article pages." : "İletişim formu mesajları, yanıt verebilmemiz için Cloudflare'da saklanır ve Resend ile e-posta kutumuza iletilir. Sohbet balonu (Tawk.to) siz sayfayla etkileşime geçince yüklenir; orada yazdıklarınız Tawk.to tarafından saklanır. Blog yazısı sayfalarında Google AdSense yüklenebilir."}</p>
             <p>{en ? "The chat has no fixed hours; if nobody is online, leave a message or use the form. Please do not send health data, case files, ID numbers or passwords through the form or chat." : "Sohbetin sabit saati yoktur; çevrimiçi kimse yoksa mesaj bırakın veya formu kullanın. Formdan ve sohbetten sağlık verisi, dava dosyası, kimlik numarası veya şifre göndermeyin."}</p>
           </div>
         </article>

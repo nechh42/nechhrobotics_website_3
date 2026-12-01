@@ -5,7 +5,7 @@ nechhrobotics.com: şirketin ve uygulamalarının tanıtım sitesi (TR/EN). Ür�
 - **Barındırma:** Cloudflare Pages (hesap hhbayrak1). `main` dalına push → otomatik yayın. (Vercel 7 Kas 2026'da kota yüzünden bırakıldı; `vercel.json` eski yapılandırma.)
 - **Teknik:** Vite + React + TypeScript, `client/` (kaynak), `scripts/prerender.mjs` (sayfaları önceden üretir), `scripts/seo-kontrol.mjs` + `scripts/rota-kontrol.mjs` (derleme sonunda koşar, hata varsa yayın durur).
 - **Metin yerleri:** ürün durumu/sürümü `client/src/lib/urunEk.ts` · arama başlıkları ve dil eşleri `client/src/lib/seo.ts` · mağaza grupları `client/src/lib/site.ts`.
-- **İletişim formu sunucusu:** `iletisim-api/` (hazır, henüz yayında değil).
+- **İletişim formu sunucusu:** `iletisim-api/` (yayında).
 - **Yasal sayfalar:** `client/public/<uygulama>/` (ör. `client/public/aylora/`), App Links: `client/public/.well-known/assetlinks.json`.
 
 ## Klasörler

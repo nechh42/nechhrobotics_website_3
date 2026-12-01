@@ -118,6 +118,18 @@ export default function ProductDetail({ params, locale = "tr" }: ProductDetailPr
         <div className="principle-detail-list">{product.principles.map((principle, index) => <article key={principle.label}><span>0{index + 1}</span><div><h3>{principle.label}</h3><p>{principle.detail}</p></div></article>)}</div>
       </section>
 
+      {ek.ekran ? (
+        <section className="urun-ekran">
+          <p className="eyebrow">{en ? "SCREENSHOTS" : "EKRAN GÖRÜNTÜLERİ"}</p>
+          <h2>{en ? (ek.ekran.en ? "Inside the app" : "Inside the app (Turkish)") : "Uygulamanın içinden"}</h2>
+          <ul tabIndex={0} aria-label={en ? "Screenshots" : "Ekran görüntüleri"}>
+            {(ek.ekran[locale] ?? ek.ekran.tr).map((alt, i) => (
+              <li key={alt}><img src={`/medya/ekran/${product.slug}-${ek.ekran?.[locale] ? locale : "tr"}-${i + 1}.webp`} alt={alt} width={480} height={1040} loading="lazy" /></li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       {product.modules ? (
         <section className="product-modules">
           <div className="section-head"><p className="eyebrow">{t.modEyebrow}</p><h2>{en ? <>Modules running<br /><em>inside the product.</em></> : <>Ürünün içinde çalışan<br /><em>{product.modules.length} modül.</em></>}</h2><p>{t.modP}</p></div>

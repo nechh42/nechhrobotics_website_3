@@ -9,6 +9,8 @@ type IkiDil = Record<Dil, string>;
 export type UrunEk = {
   tur: "uygulama" | "web";
   logo?: string;
+  /** medya/ekran/<ürün>-<dil>-<n>.webp; her görsel için alternatif metin. EN seti yoksa TR gösterilir. */
+  ekran?: { tr: string[]; en?: string[] };
   web?: string;
   kitle: IkiDil;
   sorun: IkiDil;
@@ -27,6 +29,7 @@ export const urunEk: Record<Product["slug"], UrunEk> = {
   lapaglia: {
     tur: "uygulama",
     logo: "lapaglia",
+    ekran: { tr: ["Dostlarım: kedi, köpek ve kuş kayıtları tek listede", "Sağlık karnesi ve belgeler", "Ana ekran"], en: ["My pets: cat, dog and bird records in one list", "Health record and documents", "Home screen"] },
     kitle: { tr: "Evcil hayvan sahipleri, kayıp hayvan arayanlar ve sahiplendirme yapanlar", en: "Pet owners, people looking for a lost pet and people rehoming a pet" },
     sorun: { tr: "Aşı, ilaç ve kontrol bilgisi farklı defterlerde kalır; hayvan kaybolduğunda güvenli bir ilan yeri bulmak zordur.", en: "Vaccine, medication and check-up details end up in different places, and when a pet goes missing a safe place to post is hard to find." },
     veri: { tr: "Hayvan kayıtları, belgeler ve mesaj geçmişi yalnız telefonda durur. Hesap; ilan, mesaj ve abonelik için gerekir. Mesajlar uçtan uca şifrelidir.", en: "Pet records, documents and message history stay on the phone. An account is needed for listings, messages and subscription. Messages are end-to-end encrypted." },
@@ -39,6 +42,7 @@ export const urunEk: Record<Product["slug"], UrunEk> = {
   emotice: {
     tur: "uygulama",
     logo: "emotice",
+    ekran: { tr: ["Ürün tarama sonucu: içerikler ve dolapla karşılaştırma", "Bugün: sabah ve akşam rutini", "30 günlük bakım planı"], en: ["Product scan result: ingredients and shelf comparison", "Today: morning and evening routine", "30-day skincare plan"] },
     kitle: { tr: "Cilt bakımına yeni başlayanlar ve içerikleri takip edenler; kadın ve erkek", en: "Skincare beginners and people who follow ingredients; women and men" },
     sorun: { tr: "Yeni alınan ürünün, evdeki ürünlerle birlikte kullanılıp kullanılamayacağı etiketten anlaşılmaz.", en: "A label does not tell you whether a new product works with the ones you already own." },
     veri: { tr: "Hesap yoktur. Profil, kayıt ve fotoğraflar telefonda durur; fotoğraf yalnız analiz istenip izin verildiğinde gönderilir.", en: "No account. Profile, entries and photos stay on the phone; a photo is sent only when you request an analysis and give permission." },
@@ -51,6 +55,7 @@ export const urunEk: Record<Product["slug"], UrunEk> = {
   tonsora: {
     tur: "uygulama",
     logo: "tonsora",
+    ekran: { tr: ["Randevu takvimi", "Dijital sıra", "Hizmet listesi ve fiyatlar"] },
     kitle: { tr: "Berber, kuaför ve güzellik salonu sahipleri ile ekipleri", en: "Barbershop, hair and beauty salon owners and their teams" },
     sorun: { tr: "Kâğıt defterde karışan saatler, unutulan randevular ve dağınık müşteri bilgisi.", en: "Mixed-up times in a paper book, forgotten appointments and scattered customer details." },
     veri: { tr: "Müşteri bilgilerini salon girer ve kontrol eder; Nechh Robotics yalnız hizmeti sunmak için işler. Reklam yoktur.", en: "The salon enters and controls customer details; Nechh Robotics processes them only to run the service. No ads." },
@@ -63,6 +68,7 @@ export const urunEk: Record<Product["slug"], UrunEk> = {
   paletra: {
     tur: "uygulama",
     logo: "paletra",
+    ekran: { tr: ["Bugün: geciken ve dönecek kiralamalar", "Kiralama ayrıntısı ve kalan alacak", "Makine listesi ve durumları"], en: ["Today: overdue and returning rentals", "Rental detail and balance", "Machine list and status"] },
     kitle: { tr: "İş makinesi ve ekipman kiralayan işletmeler", en: "Construction machinery and equipment rental businesses" },
     sorun: { tr: "Hangi makinenin kimde olduğu ve kimden ne kadar alacak kaldığı defterde kaybolur.", en: "Which machine is with whom, and who still owes what, gets lost in a paper ledger." },
     veri: { tr: "Sunucu ve hesap yoktur; bütün kayıtlar telefonda durur. İnternetsiz çalışır.", en: "No server and no account; all records stay on the phone. Works without internet." },
@@ -75,6 +81,7 @@ export const urunEk: Record<Product["slug"], UrunEk> = {
   aylora: {
     tur: "uygulama",
     logo: "aylora",
+    ekran: { tr: ["Kozmik kimlik ve doğum haritası", "Ana sayfa"] },
     kitle: { tr: "Astroloji, tarot ve kahve falına ilgi duyanlar (eğlence amaçlı)", en: "People interested in astrology, tarot and coffee-cup reading (for entertainment)" },
     sorun: { tr: "Her gün aynı genel yorum yerine kişinin doğum haritasına göre değişen içerik.", en: "Content that follows your own birth chart instead of the same generic text every day." },
     veri: { tr: "Hesap yoktur; kayıtlar cihazda durur. Yapay zekâ yorumu yalnız açık rıza verilince çalışır.", en: "No account; records stay on the device. AI readings run only with explicit consent." },
@@ -87,6 +94,7 @@ export const urunEk: Record<Product["slug"], UrunEk> = {
   helialoop: {
     tur: "uygulama",
     logo: "helialoop",
+    ekran: { tr: ["Hekim ana sayfası", "Takvim", "Çalışma saatleri"] },
     web: "https://helialoop.com",
     kitle: { tr: "Hekimler, klinisyenler ve klinikler", en: "Physicians, clinicians and clinics" },
     sorun: { tr: "Telefon ve mesajla yapılan hasta yönlendirmesi kayıt bırakmaz; sonraki adım görünmez.", en: "Referrals made by phone or chat leave no record, so the next step is invisible." },
@@ -100,6 +108,7 @@ export const urunEk: Record<Product["slug"], UrunEk> = {
   juriloop: {
     tur: "uygulama",
     logo: "juriloop",
+    ekran: { tr: ["JuriLoop ana sayfası", "Yardım ve destek merkezi"] },
     web: "https://juriloop.com",
     kitle: { tr: "Avukatlar ve hukuk büroları", en: "Lawyers and law firms" },
     sorun: { tr: "Dava yönlendirmesi ve meslektaş iş birliği mesajlarda kalır, takip edilemez.", en: "Case referrals and peer collaboration stay in chats and cannot be followed." },

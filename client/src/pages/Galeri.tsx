@@ -17,15 +17,15 @@ function GaleriSayfasi({ locale }: { locale: "tr" | "en" }) {
           <p className="eyebrow">{en ? "GALLERY" : "GALERİ"}</p>
           <h1>Nechh Robotics,<br /><em>{en ? "in short." : "kısaca."}</em></h1>
         </div>
-        <p>{en ? "Our introduction video (in Turkish) and the apps we build." : "Kurumsal tanıtım videomuz ve geliştirdiğimiz uygulamalar."}</p>
+        <p>{en ? "Our brand film and the apps we build." : "Marka filmimiz ve geliştirdiğimiz uygulamalar."}</p>
       </section>
 
       <section className="galeri-bolum is-koyu">
         <div className="galeri-baslik">
-          <p className="eyebrow">{en ? "INTRODUCTION VIDEO" : "TANITIM VİDEOSU"}</p>
+          <p className="eyebrow">{en ? "BRAND FILM" : "MARKA FİLMİ"}</p>
           <h2>{en ? "In motion" : "Hareket halinde"}</h2>
         </div>
-        <KurumsalVideo />
+        <KurumsalVideo locale={locale} />
       </section>
 
       <section className="galeri-bolum">

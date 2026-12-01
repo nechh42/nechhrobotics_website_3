@@ -677,8 +677,6 @@ summary:focus-visible { outline: 3px solid rgba(17,85,204,.42); outline-offset: 
 .form-notice:empty { display: none; }
 .form-notice.form-ok { border-color: #2a8a43; color: #1b5e2b; }
 .form-notice.form-hata, .form-notice.form-sinir { border-color: var(--red); color: #a3212a; }
-.video-metin { padding: 0 12px 10px; color: #c3cad6; font-size: 13px; line-height: 1.7; }
-.video-metin summary { padding: 10px 0; cursor: pointer; }
 .mobile-panel.is-open { max-height: calc(100vh - 66px); overflow-y: auto; }
 
 /* Küçük gri yazılar: WCAG AA için en az 12 px ve koyu ton. */
@@ -708,3 +706,9 @@ summary:focus-visible { outline: 3px solid rgba(17,85,204,.42); outline-offset: 
 .katalog-grid { background: var(--mineral); }
 .katalog-karti { box-shadow: 0 0 0 1px var(--line); }
 .contact-side article a + a { margin-left: 16px; }
+
+.urun-ekran { padding: 84px 0 84px clamp(24px, 9vw, 150px); border-top: 1px solid var(--line); background: var(--paper); }
+.urun-ekran h2 { margin: 0 0 30px; font-size: clamp(1.9rem, 3.2vw, 3rem); line-height: 1.06; }
+.urun-ekran ul { display: flex; gap: 22px; margin: 0; padding: 0 24px 12px 0; overflow-x: auto; list-style: none; }
+.urun-ekran img { display: block; width: 250px; height: auto; border: 1px solid var(--line); border-radius: 22px; }
+@media (max-width: 640px) { .urun-ekran { padding: 58px 0 58px 20px; } .urun-ekran img { width: 205px; } }
