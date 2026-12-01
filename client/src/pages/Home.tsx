@@ -38,7 +38,7 @@ function AnaSayfa({ locale }: { locale: "tr" | "en" }) {
         <div className="hero-reference"><span>NR / 01</span><i /></div>
         <div className="hero-copy">
           <p className="eyebrow">{en ? "APPS AND DIGITAL PRODUCTS" : "UYGULAMALAR VE DİJİTAL ÜRÜNLER"}</p>
-          <h1>{en ? <>Apps that make<br /><em>daily work</em> easier.</> : <>Günlük işi kolaylaştıran<br /><em>uygulamalar.</em></>}</h1>
+          <h1>{en ? <>Apps for<br /><em>daily work.</em></> : <>Günlük iş için<br /><em>uygulamalar.</em></>}</h1>
           <p className="hero-description">{en ? "Mobile apps for pets, skincare, salons, rental, health and law. Plus preparation tools for EU compliance and custom software." : "Evcil hayvan, cilt bakımı, salon, kiralama, sağlık ve hukuk için mobil uygulamalar. AB uyumu için hazırlık araçları ve özel yazılım."}</p>
           <div className="hero-actions">
             <Link href={en ? "/en/solutions" : "/cozumler"} className="button button-primary">{en ? "Explore the apps" : "Uygulamaları keşfet"} <ArrowDownRight size={18} /></Link>

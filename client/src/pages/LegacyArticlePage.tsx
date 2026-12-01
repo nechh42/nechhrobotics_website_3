@@ -57,7 +57,7 @@ export default function LegacyArticlePage({ params, locale = "tr" }: ArticleProp
       <p className="eyebrow">{article.category} / {isEnglish ? "ARCHIVE" : "ARŞİV"}</p>
       <h1>{article.title}</h1>
       <p>{article.excerpt}</p>
-      <div className="article-metadata"><span>{isEnglish ? "PUBLIC WEBSITE MIGRATION" : "AÇIK WEB SİTESİ AKTARIMI"}</span><span>{isEnglish ? "CURRENTNESS REVIEW REQUIRED" : "GÜNCELLİK KONTROLÜ GEREKİR"}</span><span>{article.category}</span></div>
+      <div className="article-metadata"><span>{isEnglish ? "MAY–JULY 2026" : "MAYIS–TEMMUZ 2026"}</span><span>NECHH ROBOTICS</span><span>{isEnglish ? "CURRENTNESS REVIEW REQUIRED" : "GÜNCELLİK KONTROLÜ GEREKİR"}</span><span>{article.category}</span></div>
     </>
   );
 
@@ -66,8 +66,8 @@ export default function LegacyArticlePage({ params, locale = "tr" }: ArticleProp
       ? `Written by Nechh Robotics on ${tarihYaz(article.date, true)}. Regulatory details reflect the position on that date; check current official sources before acting.`
       : `Nechh Robotics tarafından ${tarihYaz(article.date, false)} tarihinde yazıldı. Mevzuat bilgileri o günün durumunu yansıtır; uygulamadan önce güncel resmî kaynaklardan kontrol edin.`)
     : (isEnglish
-      ? "This text was migrated from the previous public website. Verify time-sensitive regulatory details against current official sources before acting."
-      : "Bu metin önceki açık web sitesinden taşınmıştır. Zaman duyarlı düzenleyici ayrıntıları uygulamaya geçmeden önce güncel resmî kaynaklardan doğrulayın.");
+      ? "Written by Nechh Robotics between May and July 2026. Verify time-sensitive regulatory details against current official sources before acting."
+      : "Nechh Robotics tarafından Mayıs–Temmuz 2026 döneminde yazıldı. Zaman duyarlı düzenleyici ayrıntıları uygulamaya geçmeden önce güncel resmî kaynaklardan doğrulayın.");
 
   const url = `${SITE}${backHref}/${article.slug}`;
   const sema = {

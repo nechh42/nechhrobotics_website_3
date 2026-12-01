@@ -29,6 +29,31 @@ export function dogrula(g) {
   return t;
 }
 
+/** Sayfa hızı ölçümü: kimlik/IP tutulmaz. Geçerliyse satır, değilse null. */
+export function hizDogrula(g) {
+  if (!g || typeof g.yol !== "string" || !/^\/[\w\-./%]{0,200}$/.test(g.yol)) return null;
+  const s = [g.lcp, g.inp, g.cls];
+  if (!s.every((x) => Number.isFinite(x) && x >= 0) || g.lcp > 120000 || g.inp > 60000 || g.cls > 100) return null;
+  return [g.yol, ...s, g.mobil ? 1 : 0];
+}
+
+async function hizKaydet(istek, env, kaynak) {
+  let satir = null;
+  try {
+    const metin = await istek.text();
+    if (metin.length < 600) satir = hizDogrula(JSON.parse(metin));
+  } catch { /* bozuk gövde */ }
+  if (!satir) return yanit(400, { hata: "gecersiz" }, kaynak);
+  const gun = await env.DB.prepare("SELECT count(*) AS n FROM hiz WHERE zaman > datetime('now', '-1 day')").first();
+  if (gun.n < 1000) {
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO hiz (yol, lcp, inp, cls, mobil) VALUES (?, ?, ?, ?, ?)").bind(...satir),
+      env.DB.prepare("DELETE FROM hiz WHERE zaman < datetime('now', '-90 days')"),
+    ]);
+  }
+  return yanit(200, {}, kaynak);
+}
+
 async function ozet(metin) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(metin));
   return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("").slice(0, 32);
@@ -39,6 +64,7 @@ export default {
     const kaynak = istek.headers.get("origin") ?? "";
     if (!KAYNAKLAR.includes(kaynak)) return new Response("Forbidden", { status: 403 });
     if (istek.method === "OPTIONS") return yanit(200, {}, kaynak);
+    if (istek.method === "POST" && new URL(istek.url).pathname === "/hiz") return hizKaydet(istek, env, kaynak);
     if (istek.method !== "POST" || new URL(istek.url).pathname !== "/mesaj") return yanit(404, { hata: "yok" }, kaynak);
 
     const metin = await istek.text();

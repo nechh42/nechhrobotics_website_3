@@ -1856,3 +1856,7 @@ Kaynak: `PROJE HAVUZU\nechhrobotics.com — Derin Site Analiz Raporu.pdf`
 - **Ekran görüntüleri:** 7 uygulama, `client/public/medya/ekran` (toplam 0,6 MB; mağaza görsellerinden; EN seti LaPaglia/Emotice/PALETRA).
 - **Sıradaki çalışmalar:** satılan EUDR/NIS2/DORA/DPP listeden çıktı.
 - **KVKK sayfası:** HeliaLoop veritabanı yeri Singapur olarak düzeltildi (DNS ile ölçüldü: 2406:da18 = AWS ap-southeast-1); Craftgate satırı kalktı (ödeme EFT).
+
+## 1 ARALIK 2026 (3) — Rapor kapanışı (Claude; Hasan: "bitir, AdSense kalsın, 6 ve 8 acele değil")
+- Ana başlık 2 satır · tarihsiz blog yazılarına "Mayıs–Temmuz 2026" (Hasan bildirdi; gün uydurulmadı) · küçük kırmızı yazıların kontrastı (`--red-text`) · AI-Fabric görseli ekrana göre · gerçek kullanıcı hız ölçümü (`client/src/lib/hizOlcum.ts` → `iletisim-api/hiz`, kimliksiz).
+- Acelesi olmayan: Tawk karşılama metni (panel), gerçek telefonda gezinti.

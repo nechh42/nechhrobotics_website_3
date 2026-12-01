@@ -315,7 +315,7 @@
       },
       {
         "tip": "p",
-        "metin": "Web sitemizde analiz aracı (Google Analytics) kullanılmaz. Sohbet balonu (Tawk.to) siz sayfayla etkileşime geçince yüklenir ve kendi çerezlerini kullanabilir. Blog yazısı sayfalarında Google AdSense yüklenebilir; Google bu sayfalarda reklam çerezleri kullanabilir. Çerezleri tarayıcınızın ayarlarından engelleyebilirsiniz. Mobil uygulamalarımızda reklam çerezi bulunmaz."
+        "metin": "Web sitemizde analiz aracı (Google Analytics) kullanılmaz. Yalnızca sayfa yükleme hızı çerezsiz ve kimliksiz olarak ölçülür; IP adresi kaydedilmez, kayıtlar 90 gün sonra silinir. Sohbet balonu (Tawk.to) siz sayfayla etkileşime geçince yüklenir ve kendi çerezlerini kullanabilir. Blog yazısı sayfalarında Google AdSense yüklenebilir; Google bu sayfalarda reklam çerezleri kullanabilir. Çerezleri tarayıcınızın ayarlarından engelleyebilirsiniz. Mobil uygulamalarımızda reklam çerezi bulunmaz."
       },
       {
         "tip": "h2",

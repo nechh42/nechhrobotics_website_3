@@ -6,3 +6,8 @@ CREATE TABLE IF NOT EXISTS mesaj (
   gitti INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS mesaj_zaman ON mesaj (zaman);
+CREATE TABLE IF NOT EXISTS hiz (
+  zaman TEXT NOT NULL DEFAULT (datetime('now')),
+  yol TEXT NOT NULL, lcp REAL NOT NULL, inp REAL NOT NULL, cls REAL NOT NULL, mobil INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS hiz_zaman ON hiz (zaman);
