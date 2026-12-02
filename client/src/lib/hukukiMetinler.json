@@ -263,7 +263,7 @@
       },
       {
         "tip": "li",
-        "metin": "İnternet yalnız siz istediğinizde kullanılır. Kur'an dinleme ve indirme: Dinle'ye ya da Sureyi indir'e bastığınızda ayetlerin sesi islamic.network'ten (AlQuran Cloud) alınır; bu sunucu her internet isteğinde olduğu gibi IP adresinizi görür, başka veri gönderilmez. Yakınımdaki camiler: düğmeye bastığınızda konumunuz yaklaşık 1 km'ye yuvarlanıp OpenStreetMap verisi sunan bir Overpass sunucusuna (overpass-api.de; yoğunsa overpass.private.coffee) gönderilir; tam yeriniz gönderilmez, uzaklık telefonda hesaplanır. Kaynak bağlantıları telefonunuzun tarayıcısında açılır."
+        "metin": "İnternet yalnız siz istediğinizde kullanılır. Kur'an dinleme ve indirme: Dinle'ye ya da Sureyi indir'e bastığınızda ayetlerin sesi islamic.network'ten (AlQuran Cloud) alınır; bu sunucu her internet isteğinde olduğu gibi IP adresinizi görür, başka veri gönderilmez. Tecvidli okuma: açtığınızda o surenin renkli metni api.alquran.cloud'dan alınır; yalnız sure numarası gönderilir, metin kaydedilmez. Yakınımdaki camiler: düğmeye bastığınızda konumunuz yaklaşık 1 km'ye yuvarlanıp OpenStreetMap verisi sunan bir Overpass sunucusuna (overpass-api.de; yoğunsa overpass.private.coffee) gönderilir; tam yeriniz gönderilmez, uzaklık telefonda hesaplanır. Kaynak bağlantıları telefonunuzun tarayıcısında açılır."
       },
       {
         "tip": "li",
@@ -275,7 +275,7 @@
       },
       {
         "tip": "li",
-        "metin": "Telefonda saklananlar (yalnız uygulamanın kendi alanında): seçtiğiniz yer ve dakika düzeltmeleri, dil, bildirim ve ezan ayarları, Kur'an'da kaldığınız yer, yer imleri, yazı boyu, seçtiğiniz okuyan ve indirdiğiniz Kur'an sesleri, tesbih sayısı, namaz/oruç kaydınız (son 40 gün) ve kaza sayıları, mazeret günleriniz (hastalık, özel hâl), Hac/Umre kontrol listeniz, ana ekran widget'ındaki şehir ve vakitler, saat uygulamasında (Wear OS) seçtiğiniz il (saatte saklanır) ve gizlilik politikası ile kullanım koşullarını onayladığınız metin sürümü ve onay tarihi. Android'de bu veriler Google yedeğine alınmaz; iPhone'da iCloud yedeğiniz açıksa Apple'ın yedeğine girebilir."
+        "metin": "Telefonda saklananlar (yalnız uygulamanın kendi alanında): seçtiğiniz yer ve dakika düzeltmeleri, dil, bildirim ve ezan ayarları, Kur'an'da kaldığınız yer, yer imleri, yazı boyu, seçtiğiniz okuyan ve indirdiğiniz Kur'an sesleri, tesbih sayısı, namaz/oruç kaydınız (son 40 gün) ve kaza sayıları, mazeret günleriniz (hastalık, özel hâl), Hac/Umre kontrol listeniz, tavaf/sa'y sayınız, tema ve hicrî gün ayarınız, ana ekran widget'ındaki şehir ve vakitler, saat uygulamasında (Wear OS) seçtiğiniz il (saatte saklanır) ve gizlilik politikası ile kullanım koşullarını onayladığınız metin sürümü ve onay tarihi. Android'de bu veriler Google yedeğine alınmaz; iPhone'da iCloud yedeğiniz açıksa Apple'ın yedeğine girebilir."
       },
       {
         "tip": "li",
@@ -291,7 +291,7 @@
       },
       {
         "tip": "p",
-        "metin": "Sükun (العربية): لا يوجد في سُكون حساب ولا إعلانات ولا أدوات تحليل أو تتبّع، ولا يرسل التطبيق بياناتك الشخصية إلينا؛ تبقى سجلاتك في هاتفك. يُستخدم الإنترنت فقط حين تطلب ذلك: عند الاستماع إلى القرآن أو تنزيله يُجلب الصوت من ⁦islamic.network⁩ ويرى الخادم عنوان ⁦IP⁩ فقط؛ وعند البحث عن المساجد القريبة يُقرَّب موقعك إلى نحو كيلومتر واحد ويُرسَل إلى خادم ⁦Overpass⁩ (بيانات ⁦OpenStreetMap⁩) وتُحسب المسافة على الهاتف. تُحسب المواقيت والقبلة على الهاتف، ولا يُؤخذ الموقع في الخلفية، وتُجدوَل الإشعارات على الهاتف نفسه. يُحفظ في هاتفك فقط: المكان واللغة والإعدادات وموضع القراءة والعلامات والتلاوات المنزّلة وعدد التسبيح وسجل الصلاة والصيام وأيام العذر وقائمة الحج والعمرة وبيانات أداة الشاشة الرئيسية، ونسخة النص التي وافقت عليها وتاريخ الموافقة؛ وتُحفظ المدينة المختارة في تطبيق الساعة على الساعة. «الأدوات ← حذف بياناتي» يحذف كل شيء، و«تصدير بياناتي» يعطيك نسخة. للتواصل: ⁦nechhlab.global@gmail.com⁩."
+        "metin": "Sükun (العربية): لا يوجد في سُكون حساب ولا إعلانات ولا أدوات تحليل أو تتبّع، ولا يرسل التطبيق بياناتك الشخصية إلينا؛ تبقى سجلاتك في هاتفك. يُستخدم الإنترنت فقط حين تطلب ذلك: عند الاستماع إلى القرآن أو تنزيله يُجلب الصوت من ⁦islamic.network⁩ ويرى الخادم عنوان ⁦IP⁩ فقط، وكذلك نص السورة الملوّن عند تشغيل التجويد (⁦api.alquran.cloud⁩، رقم السورة فقط)؛ وعند البحث عن المساجد القريبة يُقرَّب موقعك إلى نحو كيلومتر واحد ويُرسَل إلى خادم ⁦Overpass⁩ (بيانات ⁦OpenStreetMap⁩) وتُحسب المسافة على الهاتف. تُحسب المواقيت والقبلة على الهاتف، ولا يُؤخذ الموقع في الخلفية، وتُجدوَل الإشعارات على الهاتف نفسه. يُحفظ في هاتفك فقط: المكان واللغة والإعدادات وموضع القراءة والعلامات والتلاوات المنزّلة وعدد التسبيح وسجل الصلاة والصيام وأيام العذر وقائمة الحج والعمرة وعدد أشواط الطواف والسعي وإعداد المظهر وتعديل اليوم الهجري وبيانات أداة الشاشة الرئيسية، ونسخة النص التي وافقت عليها وتاريخ الموافقة؛ وتُحفظ المدينة المختارة في تطبيق الساعة على الساعة. «الأدوات ← حذف بياناتي» يحذف كل شيء، و«تصدير بياناتي» يعطيك نسخة. للتواصل: ⁦nechhlab.global@gmail.com⁩."
       },
       {
         "tip": "h2",
