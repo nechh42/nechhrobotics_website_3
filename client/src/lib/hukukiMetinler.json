@@ -183,7 +183,7 @@
       },
       {
         "tip": "p",
-        "metin": "Kapsam: Bu politika Nechh Robotics'in tüm ürünlerini kapsar: HeliaLoop, JuriLoop, Nechh Eco-Report, TONSORA (berber & kuaför randevu uygulaması) ve PALETRA (ekipman kiralama yönetimi uygulaması)."
+        "metin": "Kapsam: Bu politika Nechh Robotics'in tüm ürünlerini kapsar: HeliaLoop, JuriLoop, Nechh Eco-Report, TONSORA (berber & kuaför randevu uygulaması), PALETRA (ekipman kiralama yönetimi uygulaması) ve Sükun (namaz vakti uygulaması)."
       },
       {
         "tip": "h2",
@@ -252,6 +252,46 @@
       {
         "tip": "p",
         "metin": "PALETRA (العربية): لا يحتوي PALETRA على خادم ولا حسابات مستخدمين. تُحفظ بيانات المعدات والعملاء والعقود والمدفوعات والصيانة والصور والتوقيعات على جهاز المستخدم فقط ولا تُرسل إلى Nechh Robotics. لا تغادر النسخ الاحتياطية وملفات PDF وCSV الجهاز إلا عندما يشاركها المستخدم بنفسه. تُعالج الاشتراكات عبر Google Play / Apple. لا توجد إعلانات ولا أدوات تحليل. يؤدي «المزيد ← حذف كل البيانات» أو إزالة التطبيق إلى حذف جميع البيانات. للتواصل: nechhlab.global@gmail.com"
+      },
+      {
+        "tip": "h2",
+        "metin": "1.c Sükun — namaz vakti uygulamasına özel açıklamalar"
+      },
+      {
+        "tip": "li",
+        "metin": "Hesap, reklam ve analiz yok: Sükun'da kayıt, giriş, reklam, reklam kimliği, analitik veya çökme raporlama aracı bulunmaz. Uygulama kişisel verinizi Nechh Robotics'e göndermez; kayıtlarınız telefonunuzda kalır. Uygulamayı sunan: Nechh Robotics (bireysel geliştirici), nechhlab.global@gmail.com."
+      },
+      {
+        "tip": "li",
+        "metin": "İnternet yalnız siz istediğinizde kullanılır. Kur'an dinleme ve indirme: Dinle'ye ya da Sureyi indir'e bastığınızda ayetlerin sesi islamic.network'ten (AlQuran Cloud) alınır; bu sunucu her internet isteğinde olduğu gibi IP adresinizi görür, başka veri gönderilmez. Yakınımdaki camiler: düğmeye bastığınızda konumunuz yaklaşık 1 km'ye yuvarlanıp OpenStreetMap verisi sunan bir Overpass sunucusuna (overpass-api.de; yoğunsa overpass.private.coffee) gönderilir; tam yeriniz gönderilmez, uzaklık telefonda hesaplanır. Kaynak bağlantıları telefonunuzun tarayıcısında açılır."
+      },
+      {
+        "tip": "li",
+        "metin": "Konum: isterseniz, yalnız uygulama açıkken; yerinizi bulmak, kıbleyi göstermek ve yakındaki camileri aramak için. Namaz vakitleri ve kıble telefonda hesaplanır. Arka planda konum alınmaz. İzin vermeden listeden şehir seçebilirsiniz."
+      },
+      {
+        "tip": "li",
+        "metin": "Bildirimler: vakit, günün hadisi, günün ayeti ve dini gün bildirimleri telefonun kendisinde planlanır; sunucudan bildirim gönderilmez, bildirim kimliği (push token) oluşturulmaz. Android'de bildirimin tam dakikasında gelmesi için \"tam zamanlı alarm\" izni kullanılır."
+      },
+      {
+        "tip": "li",
+        "metin": "Telefonda saklananlar (yalnız uygulamanın kendi alanında): seçtiğiniz yer ve dakika düzeltmeleri, dil, bildirim ve ezan ayarları, Kur'an'da kaldığınız yer, yer imleri, yazı boyu, seçtiğiniz okuyan ve indirdiğiniz Kur'an sesleri, tesbih sayısı, namaz/oruç kaydınız (son 40 gün) ve kaza sayıları, mazeret günleriniz (hastalık, özel hâl), Hac/Umre kontrol listeniz, ana ekran widget'ındaki şehir ve vakitler, saat uygulamasında (Wear OS) seçtiğiniz il (saatte saklanır) ve gizlilik politikası ile kullanım koşullarını onayladığınız metin sürümü ve onay tarihi. Android'de bu veriler Google yedeğine alınmaz; iPhone'da iCloud yedeğiniz açıksa Apple'ın yedeğine girebilir."
+      },
+      {
+        "tip": "li",
+        "metin": "Hata bildir: Araçlar → Hata bildir yalnız telefonunuzdaki e-posta uygulamasını açar; e-postaya uygulama sürümü, telefon sistemi ve dil eklenir, konum eklenmez. Göndermek sizin kararınızdır; e-posta adresiniz ve yazdıklarınız yalnız cevap vermek için kullanılır."
+      },
+      {
+        "tip": "li",
+        "metin": "Silme ve kopya: Araçlar → Verilerimi sil telefondaki tüm Sükun verilerini (indirilen sesler ve widget dahil) siler ve planlı bildirimleri iptal eder; Araçlar → Verilerimi dışa aktar kayıtlarınızın bir kopyasını verir. Uygulamayı kaldırmak da her şeyi siler. Sunucumuzda Sükun verisi olmadığı için başka bir işlem gerekmez."
+      },
+      {
+        "tip": "li",
+        "metin": "Çocuklar ve değişiklikler: Sükun her yaştan kullanıcıya uygundur ve kimseden kişisel veri toplamaz. Bu bölüm değişirse yeni sürüm burada yayınlanır ve uygulama açılışta yeniden onayınızı ister."
+      },
+      {
+        "tip": "p",
+        "metin": "Sükun (العربية): لا يوجد في سُكون حساب ولا إعلانات ولا أدوات تحليل أو تتبّع، ولا يرسل التطبيق بياناتك الشخصية إلينا؛ تبقى سجلاتك في هاتفك. يُستخدم الإنترنت فقط حين تطلب ذلك: عند الاستماع إلى القرآن أو تنزيله يُجلب الصوت من ⁦islamic.network⁩ ويرى الخادم عنوان ⁦IP⁩ فقط؛ وعند البحث عن المساجد القريبة يُقرَّب موقعك إلى نحو كيلومتر واحد ويُرسَل إلى خادم ⁦Overpass⁩ (بيانات ⁦OpenStreetMap⁩) وتُحسب المسافة على الهاتف. تُحسب المواقيت والقبلة على الهاتف، ولا يُؤخذ الموقع في الخلفية، وتُجدوَل الإشعارات على الهاتف نفسه. يُحفظ في هاتفك فقط: المكان واللغة والإعدادات وموضع القراءة والعلامات والتلاوات المنزّلة وعدد التسبيح وسجل الصلاة والصيام وأيام العذر وقائمة الحج والعمرة وبيانات أداة الشاشة الرئيسية، ونسخة النص التي وافقت عليها وتاريخ الموافقة؛ وتُحفظ المدينة المختارة في تطبيق الساعة على الساعة. «الأدوات ← حذف بياناتي» يحذف كل شيء، و«تصدير بياناتي» يعطيك نسخة. للتواصل: ⁦nechhlab.global@gmail.com⁩."
       },
       {
         "tip": "h2",
