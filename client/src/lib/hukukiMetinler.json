@@ -275,7 +275,7 @@
       },
       {
         "tip": "li",
-        "metin": "Telefonda saklananlar (yalnız uygulamanın kendi alanında): seçtiğiniz yer ve dakika düzeltmeleri, dil, bildirim ve ezan ayarları, Kur'an'da kaldığınız yer, yer imleri, yazı boyu, seçtiğiniz okuyan ve indirdiğiniz Kur'an sesleri, tesbih sayısı, namaz/oruç kaydınız (son 40 gün) ve kaza sayıları, mazeret günleriniz (hastalık, özel hâl), Hac/Umre kontrol listeniz, tavaf/sa'y sayınız, tema ve hicrî gün ayarınız, ana ekran widget'ındaki şehir ve vakitler, saat uygulamasında (Wear OS) seçtiğiniz il (saatte saklanır) ve gizlilik politikası ile kullanım koşullarını onayladığınız metin sürümü ve onay tarihi. Android'de bu veriler Google yedeğine alınmaz; iPhone'da iCloud yedeğiniz açıksa Apple'ın yedeğine girebilir."
+        "metin": "Telefonda saklananlar (yalnız uygulamanın kendi alanında): seçtiğiniz yer ve dakika düzeltmeleri, dil, bildirim ve ezan ayarları, Kur'an'da kaldığınız yer, yer imleri, yazı boyu, seçtiğiniz okuyan ve indirdiğiniz Kur'an sesleri, tesbih sayısı, namaz/oruç kaydınız (en çok bir yıl) ve kaza sayıları, mazeret günleriniz (hastalık, özel hâl), Hac/Umre kontrol listeniz, tavaf/sa'y sayınız, tema ve hicrî gün ayarınız, Kur'an ayet notlarınız, ezber listeniz, hatim planınız, okuma hızı ve sure sıralaması, günlük zikir sayacınız, vakit başına ses seçiminiz, Kur'an okunuşu ve kilit ekranı geri sayımı (iPhone) tercihiniz, ana ekran widget'larındaki şehir, vakitler ve günün hadisi, saat uygulamasında (Wear OS) seçtiğiniz il (saatte saklanır) ve gizlilik politikası ile kullanım koşullarını onayladığınız metin sürümü ve onay tarihi. Android'de bu veriler Google yedeğine alınmaz; iPhone'da iCloud yedeğiniz açıksa Apple'ın yedeğine girebilir."
       },
       {
         "tip": "li",
