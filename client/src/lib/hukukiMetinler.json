@@ -183,7 +183,7 @@
       },
       {
         "tip": "p",
-        "metin": "Kapsam: Bu politika Nechh Robotics'in tüm ürünlerini kapsar: HeliaLoop, JuriLoop, Nechh Eco-Report, TONSORA (berber & kuaför randevu uygulaması), PALETRA (ekipman kiralama yönetimi uygulaması) ve Sükun (namaz vakti uygulaması)."
+        "metin": "Kapsam: Bu politika Nechh Robotics'in tüm ürünlerini kapsar: HeliaLoop, JuriLoop, Nechh Eco-Report, TONSORA (berber & kuaför randevu uygulaması), PALETRA (ekipman kiralama yönetimi uygulaması) ve Sekinet (eski adı Sükun; namaz vakti uygulaması)."
       },
       {
         "tip": "h2",
@@ -255,11 +255,11 @@
       },
       {
         "tip": "h2",
-        "metin": "1.c Sükun — namaz vakti uygulamasına özel açıklamalar"
+        "metin": "1.c Sekinet (eski adı Sükun) — namaz vakti uygulamasına özel açıklamalar"
       },
       {
         "tip": "li",
-        "metin": "Hesap, reklam ve analiz yok: Sükun'da kayıt, giriş, reklam, reklam kimliği, analitik veya çökme raporlama aracı bulunmaz. Uygulama kişisel verinizi Nechh Robotics'e göndermez; kayıtlarınız telefonunuzda kalır. Uygulamayı sunan: Nechh Robotics (bireysel geliştirici), nechhlab.global@gmail.com."
+        "metin": "Hesap, reklam ve analiz yok: Sekinet'te kayıt, giriş, reklam, reklam kimliği, analitik veya çökme raporlama aracı bulunmaz. Uygulama kişisel verinizi Nechh Robotics'e göndermez; kayıtlarınız telefonunuzda kalır. Uygulamayı sunan: Nechh Robotics (bireysel geliştirici), nechhlab.global@gmail.com."
       },
       {
         "tip": "li",
@@ -283,15 +283,15 @@
       },
       {
         "tip": "li",
-        "metin": "Silme ve kopya: Araçlar → Verilerimi sil telefondaki tüm Sükun verilerini (indirilen sesler ve widget dahil) siler ve planlı bildirimleri iptal eder; Araçlar → Verilerimi dışa aktar kayıtlarınızın bir kopyasını verir. Uygulamayı kaldırmak da her şeyi siler. Sunucumuzda Sükun verisi olmadığı için başka bir işlem gerekmez."
+        "metin": "Silme ve kopya: Araçlar → Verilerimi sil telefondaki tüm Sekinet verilerini (indirilen sesler ve widget dahil) siler ve planlı bildirimleri iptal eder; Araçlar → Verilerimi dışa aktar kayıtlarınızın bir kopyasını verir. Uygulamayı kaldırmak da her şeyi siler. Sunucumuzda Sekinet verisi olmadığı için başka bir işlem gerekmez."
       },
       {
         "tip": "li",
-        "metin": "Çocuklar ve değişiklikler: Sükun her yaştan kullanıcıya uygundur ve kimseden kişisel veri toplamaz. Bu bölüm değişirse yeni sürüm burada yayınlanır ve uygulama açılışta yeniden onayınızı ister."
+        "metin": "Çocuklar ve değişiklikler: Sekinet her yaştan kullanıcıya uygundur ve kimseden kişisel veri toplamaz. Bu bölüm değişirse yeni sürüm burada yayınlanır ve uygulama açılışta yeniden onayınızı ister."
       },
       {
         "tip": "p",
-        "metin": "Sükun (العربية): لا يوجد في سُكون حساب ولا إعلانات ولا أدوات تحليل أو تتبّع، ولا يرسل التطبيق بياناتك الشخصية إلينا؛ تبقى سجلاتك في هاتفك. يُستخدم الإنترنت فقط حين تطلب ذلك: عند الاستماع إلى القرآن أو تنزيله يُجلب الصوت من ⁦islamic.network⁩ ويرى الخادم عنوان ⁦IP⁩ فقط، وكذلك نص السورة الملوّن عند تشغيل التجويد (⁦api.alquran.cloud⁩، رقم السورة فقط)؛ وعند البحث عن المساجد القريبة يُقرَّب موقعك إلى نحو كيلومتر واحد ويُرسَل إلى خادم ⁦Overpass⁩ (بيانات ⁦OpenStreetMap⁩) وتُحسب المسافة على الهاتف. تُحسب المواقيت والقبلة على الهاتف، ولا يُؤخذ الموقع في الخلفية، وتُجدوَل الإشعارات على الهاتف نفسه. يُحفظ في هاتفك فقط: المكان واللغة والإعدادات وموضع القراءة والعلامات والتلاوات المنزّلة وعدد التسبيح وسجل الصلاة والصيام وأيام العذر وقائمة الحج والعمرة وعدد أشواط الطواف والسعي وإعداد المظهر وتعديل اليوم الهجري وبيانات أداة الشاشة الرئيسية، ونسخة النص التي وافقت عليها وتاريخ الموافقة؛ وتُحفظ المدينة المختارة في تطبيق الساعة على الساعة. «الأدوات ← حذف بياناتي» يحذف كل شيء، و«تصدير بياناتي» يعطيك نسخة. للتواصل: ⁦nechhlab.global@gmail.com⁩."
+        "metin": "Sekinet (العربية): لا يوجد في «سكينة» (الاسم السابق: سُكون) حساب ولا إعلانات ولا أدوات تحليل أو تتبّع، ولا يرسل التطبيق بياناتك الشخصية إلينا؛ تبقى سجلاتك في هاتفك. يُستخدم الإنترنت فقط حين تطلب ذلك: عند الاستماع إلى القرآن أو تنزيله يُجلب الصوت من ⁦islamic.network⁩ ويرى الخادم عنوان ⁦IP⁩ فقط، وكذلك نص السورة الملوّن عند تشغيل التجويد (⁦api.alquran.cloud⁩، رقم السورة فقط)؛ وعند البحث عن المساجد القريبة يُقرَّب موقعك إلى نحو كيلومتر واحد ويُرسَل إلى خادم ⁦Overpass⁩ (بيانات ⁦OpenStreetMap⁩) وتُحسب المسافة على الهاتف. تُحسب المواقيت والقبلة على الهاتف، ولا يُؤخذ الموقع في الخلفية، وتُجدوَل الإشعارات على الهاتف نفسه. يُحفظ في هاتفك فقط: المكان واللغة والإعدادات وموضع القراءة والعلامات والتلاوات المنزّلة وعدد التسبيح وسجل الصلاة والصيام وأيام العذر وقائمة الحج والعمرة وعدد أشواط الطواف والسعي وإعداد المظهر وتعديل اليوم الهجري وبيانات أداة الشاشة الرئيسية، ونسخة النص التي وافقت عليها وتاريخ الموافقة؛ وتُحفظ المدينة المختارة في تطبيق الساعة على الساعة. «الأدوات ← حذف بياناتي» يحذف كل شيء، و«تصدير بياناتي» يعطيك نسخة. للتواصل: ⁦nechhlab.global@gmail.com⁩."
       },
       {
         "tip": "h2",
