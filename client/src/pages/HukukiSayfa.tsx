@@ -23,6 +23,9 @@ export const hukukiSayfalar = [
   { slug: "hesap-sil", ad: "Hesap ve Veri Silme" },
 ];
 
+/** Yayındaki PALETRA bu iki sayfayı açıyor; yabancı kullanıcı kendi dilindeki metne buradan geçer. */
+const paletraBelgesi: Record<string, string> = { gizlilik: "privacy", "kullanim-kosullari": "terms" };
+
 /** Ardışık <li> bloklarını tek bir listede toplar. */
 function grupla(bloklar: Blok[]) {
   const cikti: { tip: string; metin?: string; maddeler?: string[] }[] = [];
@@ -62,6 +65,14 @@ export default function HukukiSayfa() {
         <p className="eyebrow">YASAL METİN</p>
         <h1>{sayfa.baslik}</h1>
         <p className="hukuki-ozet">{sayfa.ozet}</p>
+        {paletraBelgesi[slug] && (
+          <p className="hukuki-diller">
+            PALETRA:
+            <a href={`/paletra/en/${paletraBelgesi[slug]}`} lang="en">English</a>
+            <a href={`/paletra/ar/${paletraBelgesi[slug]}`} lang="ar">العربية</a>
+            <a href={`/paletra/tr/${paletraBelgesi[slug]}`}>Türkçe</a>
+          </p>
+        )}
       </section>
 
       <section className="hukuki-govde">

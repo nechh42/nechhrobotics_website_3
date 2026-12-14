@@ -211,7 +211,7 @@
       },
       {
         "tip": "li",
-        "metin": "Sunucu ve hesap yok: PALETRA'da kayıt, giriş veya kullanıcı hesabı bulunmaz. Makine, müşteri, sözleşme, ödeme, bakım kayıtları, fotoğraflar ve imzalar yalnızca kullanıcının kendi telefonunda saklanır; Nechh Robotics'e veya herhangi bir sunucuya gönderilmez. Nechh Robotics bu verilere erişemez."
+        "metin": "Sunucu ve hesap yok: PALETRA'da kayıt, giriş veya kullanıcı hesabı bulunmaz. Makine, müşteri, sözleşme, ödeme, bakım kayıtları, fotoğraflar ve imzalar kullanıcının kendi telefonunda saklanır; Nechh Robotics'e gönderilmez. Nechh Robotics bu verilere erişemez. Telefonun Google veya iCloud yedeklemesi açıksa kayıtlar kullanıcının kendi Google ya da Apple hesabındaki yedeğe girebilir."
       },
       {
         "tip": "li",
@@ -243,15 +243,15 @@
       },
       {
         "tip": "li",
-        "metin": "Silme: Ödeme, fotoğraf, belge, bakım planı ve kefil kayıtları uygulama içinden tek tek silinebilir; makineler arşive alınır. \"Daha → Tüm verileri sil\" makine, müşteri ve sözleşmeler dahil tüm verileri telefondan kaldırır. Uygulamayı kaldırmak da tüm verileri siler. Kullanıcının kendisinin paylaştığı yedek dosyaları, gönderdiği yerde kalır."
+        "metin": "Silme: Ödeme, fotoğraf, belge, bakım planı ve kefil kayıtları uygulama içinden tek tek silinebilir; makineler arşive alınır. \"Daha → Tüm verileri sil\" makineleri, müşterileri, sözleşmeleri, fotoğrafları ve imzaları siler. Yedekten geri yükleme yapıldıysa uygulamanın sakladığı en çok son 3 güvenlik kopyası ve paylaşılan dosyaların geçici kopyaları uygulama kaldırılınca silinir. Telefonun Google/iCloud yedeği ayrıca silinmelidir. Kullanıcının kendisinin paylaştığı yedek dosyaları, gönderdiği yerde kalır."
       },
       {
         "tip": "p",
-        "metin": "PALETRA (English): PALETRA has no server and no user accounts. Machines, customers, contracts, payments, maintenance records, photos and signatures are stored only on the user's device and are never sent to Nechh Robotics. Backups, contract PDFs and CSV reports leave the device only when the user shares them. Reminders are scheduled on the device. Subscriptions are processed by Google Play / Apple; the Google Play Billing Library may send technical diagnostics to Google. There are no ads, analytics or crash-reporting tools. \"More → Delete all data\" or uninstalling the app removes all data. Contact: nechhlab.global@gmail.com"
+        "metin": "PALETRA (English): PALETRA has no server and no user accounts. Machines, customers, contracts, payments, maintenance records, photos and signatures are stored on the user's device and are never sent to Nechh Robotics. If the phone's Google or iCloud backup is on, they may be included in the user's own backup. Backups, contract PDFs and CSV reports leave the device only when the user shares them. Reminders are scheduled on the device. Subscriptions are processed by Google Play / Apple; the Google Play Billing Library may send technical diagnostics to Google. There are no ads, analytics or crash-reporting tools. \"More → Delete all data\" deletes the records; safety copies kept after a restore and temporary copies are removed when the app is uninstalled. Full text: nechhrobotics.com/paletra/en/privacy. Contact: nechhlab.global@gmail.com"
       },
       {
         "tip": "p",
-        "metin": "PALETRA (العربية): لا يحتوي PALETRA على خادم ولا حسابات مستخدمين. تُحفظ بيانات المعدات والعملاء والعقود والمدفوعات والصيانة والصور والتوقيعات على جهاز المستخدم فقط ولا تُرسل إلى Nechh Robotics. لا تغادر النسخ الاحتياطية وملفات PDF وCSV الجهاز إلا عندما يشاركها المستخدم بنفسه. تُعالج الاشتراكات عبر Google Play / Apple. لا توجد إعلانات ولا أدوات تحليل. يؤدي «المزيد ← حذف كل البيانات» أو إزالة التطبيق إلى حذف جميع البيانات. للتواصل: nechhlab.global@gmail.com"
+        "metin": "PALETRA (العربية): لا يحتوي PALETRA على خادم ولا حسابات مستخدمين. تُحفظ بيانات المعدات والعملاء والعقود والمدفوعات والصيانة والصور والتوقيعات على جهاز المستخدم ولا تُرسل إلى Nechh Robotics. وإذا كان النسخ الاحتياطي من Google أو iCloud مفعّلًا فقد تدخل في نسخة المستخدم الخاصة. لا تغادر النسخ الاحتياطية وملفات PDF وCSV الجهاز إلا عندما يشاركها المستخدم بنفسه. تُعالج الاشتراكات عبر Google Play / Apple. لا توجد إعلانات ولا أدوات تحليل. يحذف «المزيد ← حذف كل البيانات» السجلات، أما نسخ الأمان المحفوظة بعد الاستعادة والنسخ المؤقتة فتُحذف عند إزالة التطبيق. النص الكامل: nechhrobotics.com/paletra/ar/privacy. للتواصل: nechhlab.global@gmail.com"
       },
       {
         "tip": "h2",
@@ -777,15 +777,15 @@
       },
       {
         "tip": "li",
-        "metin": "Tek kayıt: ödeme, fotoğraf, belge, bakım planı ve kefil kayıtları kendi ekranlarından silinir; makineler arşive alınır. Tek bir müşterinin kayıtları ayrı silinemez; bunun için tüm verileri silmeniz gerekir."
+        "metin": "Tek kayıt: ödeme, fotoğraf, belge, bakım planı ve kefil kayıtları kendi ekranlarından silinir; makineler arşive alınır. Müşteri kendi sayfasından silinir; geçmiş sözleşmesi varsa kişisel bilgileri silinir, sözleşme kaydı \"Silinmiş müşteri\" adıyla kalır, imzasını da silmeyi seçebilirsiniz."
       },
       {
         "tip": "li",
-        "metin": "Tüm veriler: uygulamada Daha → Tüm verileri sil. Makineler, müşteriler, sözleşmeler, ödemeler, bakım kayıtları, fotoğraflar ve imzalar telefondan kalıcı olarak silinir."
+        "metin": "Tüm veriler: uygulamada Daha → Tüm verileri sil. Makineler, müşteriler, sözleşmeler, ödemeler, bakım kayıtları, fotoğraflar ve imzalar silinir. Yedekten geri yükleme yaptıysanız kalan güvenlik kopyaları uygulamayı kaldırınca silinir."
       },
       {
         "tip": "li",
-        "metin": "Uygulamayı telefondan kaldırmak da tüm PALETRA verilerini siler."
+        "metin": "Uygulamayı kaldırmak telefondaki tüm PALETRA verilerini siler. Telefonun Google/iCloud yedeğini ayrıca silmeniz gerekir."
       },
       {
         "tip": "li",
@@ -797,7 +797,7 @@
       },
       {
         "tip": "p",
-        "metin": "English: PALETRA has no accounts and stores data only on your device. Payments, photos, documents, maintenance plans and guarantors can be deleted individually; machines are archived. Use More → Delete all data to remove everything, or uninstall the app. Cancel subscriptions in Google Play / App Store settings."
+        "metin": "English: PALETRA has no accounts and stores data on your device. Customers, payments, photos, documents, maintenance plans and guarantors can be deleted individually; machines are archived. Use More → Delete all data to delete your records; uninstall the app to remove remaining safety copies too. Your phone's own Google/iCloud backup must be deleted separately. Cancel subscriptions in Google Play / App Store settings."
       },
       {
         "tip": "h2",

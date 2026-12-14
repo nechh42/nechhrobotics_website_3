@@ -1860,3 +1860,15 @@ Kaynak: `PROJE HAVUZU\nechhrobotics.com — Derin Site Analiz Raporu.pdf`
 ## 1 ARALIK 2026 (3) — Rapor kapanışı (Claude; Hasan: "bitir, AdSense kalsın, 6 ve 8 acele değil")
 - Ana başlık 2 satır · tarihsiz blog yazılarına "Mayıs–Temmuz 2026" (Hasan bildirdi; gün uydurulmadı) · küçük kırmızı yazıların kontrastı (`--red-text`) · AI-Fabric görseli ekrana göre · gerçek kullanıcı hız ölçümü (`client/src/lib/hizOlcum.ts` → `iletisim-api/hiz`, kimliksiz).
 - Acelesi olmayan: Tawk karşılama metni (panel), gerçek telefonda gezinti.
+
+## 🖥️ ORTAK NOT: Hetzner sunucusu açıldı (4 Ara 2026, Ara 1. hafta)
+- **Ne:** NECHH'in ilk kendi sunucusu. Hetzner **CPX12** `nechh-1` (1 vCPU, 2 GB RAM, 40 GB, yedekleme açık), Falkenstein/Almanya, IPv4 **2.31.139.125**, **$16,79/ay**. Yalnız SSH açık; dışarıya Cloudflare Tunnel ile çıkıyor (hhbayrak1).
+- **Şu an üzerinde:** yalnız D'Concetta (`https://dconcetta-api.nechhrobotics.com`). Bu uygulama henüz bu sunucuda DEĞİL; kendi sunucusu/servisi aynen çalışıyor.
+- **Karar (Hasan):** 1 ay deneme. Gelir yoksa düzgün kapatılır (önce mağazadan kaldır, sonra veriyi sil, en son sunucu). Diğer uygulamaların buraya taşınması ayrı karar, Hasan onayı ister.
+- **Ayrıntı ve betikler:** `C:\D'Concetta_Pasquale\GÜNLÜKLER\ILERLEME-GUNLUGU.md` madde 74–76 · `C:\D'Concetta_Pasquale\ops\hetzner\` · SSH anahtarı `C:\Users\NECHH\.ssh\hetzner_nechh` · gizli yedekler `C:\Users\NECHH\Documents\UYGULAMA ERİŞİM DOSYALARI-ÇOK ÖNEMLİ\DCONCETTA-SUNUCU-PROD.env`.
+
+## 13-14 ARALIK 2026 — PALETRA yasal sayfaları TR/EN/AR (Claude)
+- Yeni: `client/public/paletra/{tr,en,ar}/{privacy,terms}.html` → `https://www.nechhrobotics.com/paletra/en/privacy` biçiminde.
+- `/gizlilik` ve `/kullanim-kosullari` üstüne PALETRA dil bağlantıları (`HukukiSayfa.tsx`): yayındaki uygulama bu iki sayfayı açıyor.
+- `/gizlilik` ve `/hesap-sil` PALETRA metni koda göre düzeltildi: telefonun Google/iCloud yedeği, geri yükleme öncesi güvenlik kopyaları, müşterinin ayrı silinebilmesi.
+- Metin değişince üç dil birlikte güncellenir.
