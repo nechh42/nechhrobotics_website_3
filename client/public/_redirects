@@ -25,7 +25,8 @@
 /tonsora/hesap-sil /hesap-sil 301
 /tonsora/dogrulandi /iletisim 301
 /tonsora /cozumler/tonsora 301
-/tonsora/* /cozumler/tonsora 301
+# 14 Ara 2026: "/tonsora/*" daraltildi; _redirects statik dosyadan once calisir, /tonsora/<dil>/privacy acilmazdi.
+/tonsora/s/* /cozumler/tonsora 301
 /products/fiyatlandirma /magaza 301
 /products/pricing /magaza 301
 /products/sablon-paketleri /magaza 301

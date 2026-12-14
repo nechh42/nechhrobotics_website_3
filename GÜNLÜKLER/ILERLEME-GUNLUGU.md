@@ -1872,3 +1872,8 @@ Kaynak: `PROJE HAVUZU\nechhrobotics.com — Derin Site Analiz Raporu.pdf`
 - `/gizlilik` ve `/kullanim-kosullari` üstüne PALETRA dil bağlantıları (`HukukiSayfa.tsx`): yayındaki uygulama bu iki sayfayı açıyor.
 - `/gizlilik` ve `/hesap-sil` PALETRA metni koda göre düzeltildi: telefonun Google/iCloud yedeği, geri yükleme öncesi güvenlik kopyaları, müşterinin ayrı silinebilmesi.
 - Metin değişince üç dil birlikte güncellenir.
+
+## 14 ARALIK 2026: TONSORA yasal sayfaları TR/EN/AR (Claude, Hasan onayıyla yayınlandı)
+- Yeni: `client/public/tonsora/{tr,en,ar}/{privacy,terms}.html`. TONSORA 1.6.0 bu adresleri arayüz diline göre açar.
+- `_redirects`: `/tonsora/*` → `/tonsora/s/*` olarak daraltıldı (statik dosyadan önce çalıştığı için yeni sayfaları tanıtım sayfasına atıyordu).
+- Metin değişince üç dil birlikte güncellenir.
