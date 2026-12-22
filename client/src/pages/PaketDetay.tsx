@@ -165,7 +165,9 @@ export default function PaketDetay() {
         name: ad,
         description: ozet,
         ...(hizmet ? { provider: { "@type": "Organization", name: "Nechh Robotics", url: SITE } } : { brand: { "@type": "Brand", name: "Nechh Robotics" }, image: `${SITE}/medya/og-tr.jpg` }),
-        offers: { "@type": "Offer", price: fiyat.replace(/[^0-9,]/g, "").replace(",", "."), priceCurrency: "EUR", availability: "https://schema.org/InStock", url: `${SITE}/magaza/${slug}` },
+        offers: { "@type": "Offer", price: fiyat.replace(/[^0-9,]/g, "").replace(",", "."), priceCurrency: "EUR", availability: "https://schema.org/InStock", url: `${SITE}/magaza/${slug}`,
+          // Search Console 19 Ara 2026: iade şartı istendi; /iade sayfasındaki "ilk 7 gün tam iade" kuralıyla aynı
+          hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: "TR", returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: 7, returnFees: "https://schema.org/FreeReturn", merchantReturnLink: `${SITE}/iade` } },
       }]}
     >
       <section className="paket-hero">
